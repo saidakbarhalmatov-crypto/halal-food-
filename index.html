@@ -1,0 +1,649 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover" />
+  <meta name="theme-color" content="#0F1310" />
+  <title>Халал Фуд · Кызыл-Кия — Онлайн-меню</title>
+  <style>
+    :root {
+      --bg: #0F1310;
+      --panel: #171D18;
+      --panel2: #212A23;
+      --glass: rgba(20, 26, 21, 0.92);
+      --text: #F7F5F0;
+      --muted: #A3ABA4;
+      --gold: #F5B82E;
+      --gold-soft: rgba(245, 184, 46, 0.16);
+      --accent: #FF6B2C;
+      --line: rgba(245, 184, 46, 0.18);
+      --ok: #22C55E;
+      --bad: #EF4444;
+      --shadow: 0 14px 32px rgba(0, 0, 0, 0.6);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); min-height: 100vh; padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+    button svg, button span, .logo-btn * { pointer-events: none; }
+
+    /* Экран обязательной регистрации при входе */
+    .gate-overlay { position: fixed; inset: 0; z-index: 100; background: rgba(10, 14, 11, 0.96); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); display: flex; align-items: center; justify-content: center; padding: 18px; overflow-y: auto; }
+    .gate-card { width: 100%; max-width: 420px; background: var(--panel); border: 1.5px solid var(--gold); border-radius: 24px; padding: 22px 18px; box-shadow: var(--shadow); }
+
+    header { position: sticky; top: 0; z-index: 30; background: var(--glass); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-bottom: 1px solid var(--line); }
+    .nav { max-width: 560px; margin: 0 auto; padding: 9px 14px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .logo-btn { width: 46px; height: 46px; border-radius: 50%; background: #142218; border: 1.5px solid var(--gold); display: grid; place-items: center; cursor: pointer; user-select: none; box-shadow: 0 4px 14px rgba(245, 184, 46, 0.25); flex-shrink: 0; }
+    .logo-btn:active { transform: scale(0.92); }
+    .brand-title { font-size: 16px; font-weight: 900; color: var(--gold); }
+    .brand-sub { font-size: 11px; color: var(--muted); font-weight: 600; }
+    .halal-badge { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 800; padding: 5px 10px; border-radius: 99px; background: rgba(22, 163, 74, 0.16); border: 1px solid rgba(22, 163, 74, 0.45); color: #4ADE80; white-space: nowrap; }
+
+    .wrap { max-width: 560px; margin: 0 auto; padding: 14px; }
+    .card { background: var(--panel); border: 1px solid var(--line); border-radius: 22px; padding: 18px; margin-bottom: 14px; box-shadow: var(--shadow); }
+    .hero { background: radial-gradient(circle at 88% 25%, rgba(245, 184, 46, 0.24) 0%, rgba(255, 107, 44, 0.16) 45%, var(--panel) 82%); border-color: rgba(245, 184, 46, 0.35); display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .hero-emblem { width: 84px; height: 84px; flex-shrink: 0; }
+    .eyebrow { color: var(--gold); font-size: 11px; font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase; margin-bottom: 5px; }
+    h1 { font-size: 20px; font-weight: 900; line-height: 1.2; margin-bottom: 6px; }
+    h2 { font-size: 18px; font-weight: 800; margin-bottom: 4px; }
+    .muted { color: var(--muted); font-size: 13px; line-height: 1.45; }
+
+    .cats { display: flex; gap: 7px; overflow-x: auto; padding-bottom: 6px; margin: 10px 0 12px; }
+    .cat-btn { background: var(--panel); border: 1px solid var(--line); color: var(--text); padding: 9px 14px; border-radius: 99px; font-size: 13px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+    .cat-btn.active { background: var(--gold); border-color: var(--gold); color: #12100E; font-weight: 800; }
+
+    .menu-grid { display: grid; gap: 11px; }
+    .dish { background: var(--panel); border: 1px solid var(--line); border-radius: 19px; padding: 14px; display: flex; flex-direction: column; gap: 9px; }
+    .dish.promo { border-color: var(--accent); background: linear-gradient(155deg, rgba(255,107,44,0.16), var(--panel)); }
+    .dish-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .dish-icon { width: 42px; height: 42px; border-radius: 12px; background: var(--panel2); display: grid; place-items: center; font-size: 21px; flex-shrink: 0; }
+    .dish-name { font-size: 15px; font-weight: 800; }
+    .dish-desc { font-size: 12px; color: var(--muted); margin-top: 3px; line-height: 1.38; }
+    .dish-bottom { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-top: 8px; border-top: 1px solid rgba(255,255,255,0.06); flex-wrap: wrap; }
+    .price { font-size: 15px; font-weight: 900; color: var(--gold); }
+    .size-pills { display: flex; gap: 5px; flex-wrap: wrap; }
+    .sz-btn { background: var(--panel2); border: 1px solid var(--line); color: var(--text); padding: 7px 10px; border-radius: 10px; font-size: 12px; font-weight: 800; cursor: pointer; }
+    .sz-btn.add { background: var(--accent); border-color: var(--accent); color: #FFF; }
+
+    .free-bar { background: var(--panel2); border: 1px solid var(--line); border-radius: 13px; padding: 10px 12px; margin-bottom: 12px; font-size: 12px; }
+    .bar-track { height: 6px; background: #0F1310; border-radius: 99px; overflow: hidden; margin-top: 6px; }
+    .bar-fill { height: 100%; background: linear-gradient(90deg, var(--gold), #4ADE80); transition: width 0.25s; }
+    .cart-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 11px 0; border-bottom: 1px solid rgba(255,255,255,0.07); }
+    .qty-box { display: inline-flex; align-items: center; gap: 9px; background: var(--panel2); border: 1px solid var(--line); border-radius: 11px; padding: 4px 8px; }
+    .qty-btn { background: none; border: none; color: var(--gold); font-size: 18px; font-weight: 900; width: 22px; height: 22px; cursor: pointer; }
+
+    label { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin: 11px 0 5px; }
+    input, select, textarea { width: 100%; padding: 11px 13px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); color: var(--text); font-size: 14px; outline: none; }
+    input:focus, select:focus, textarea:focus { border-color: var(--gold); }
+    .mode-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+    .mode-btn { background: var(--panel2); border: 1px solid var(--line); color: var(--text); padding: 10px; border-radius: 12px; font-size: 13px; font-weight: 800; cursor: pointer; }
+    .mode-btn.active { background: var(--gold-soft); border-color: var(--gold); color: var(--gold); }
+
+    .btn { width: 100%; border: 1px solid var(--line); border-radius: 14px; padding: 13px 16px; background: var(--panel2); color: var(--text); font-size: 14px; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; margin-top: 11px; }
+    .btn.primary { background: linear-gradient(135deg, #FF834D, var(--accent)); border-color: var(--accent); color: #FFF; box-shadow: 0 6px 20px rgba(255, 107, 44, 0.35); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    /* Карточки истории заказов в админке */
+    .ord-item { background: var(--panel2); border: 1px solid var(--line); border-radius: 15px; padding: 13px; margin-top: 10px; }
+    .ord-item.fake { border-color: var(--bad); opacity: 0.65; }
+    .ord-item.ok { border-color: var(--ok); }
+    .ord-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
+    .st-pill { font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 99px; background: var(--gold-soft); color: var(--gold); }
+    .st-pill.ok { background: rgba(34,197,94,0.18); color: #4ADE80; }
+    .st-pill.fake { background: rgba(239,68,68,0.18); color: #F87171; }
+    .ord-actions { display: flex; gap: 6px; margin-top: 10px; flex-wrap: wrap; }
+
+    .glass-nav-wrap { position: fixed; bottom: calc(12px + env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%); width: calc(100% - 28px); max-width: 440px; z-index: 50; }
+    .glass-nav { background: var(--glass); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); border: 1px solid var(--line); border-radius: 999px; padding: 6px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; box-shadow: var(--shadow); }
+    .nav-pill { background: transparent; border: 1px solid transparent; color: var(--muted); border-radius: 999px; padding: 9px 6px; display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 11px; font-weight: 700; cursor: pointer; position: relative; }
+    .nav-pill.active { background: var(--gold-soft); border-color: var(--gold); color: var(--gold); }
+    .badge { position: absolute; top: 3px; right: 16px; background: var(--accent); color: #FFF; font-size: 10px; font-weight: 900; padding: 1px 6px; border-radius: 99px; }
+
+    #toast { position: fixed; top: 14px; left: 50%; transform: translateX(-50%) translateY(-150%); width: calc(100% - 28px); max-width: 460px; background: var(--panel); border: 1px solid var(--gold); color: var(--text); padding: 12px 16px; border-radius: 13px; box-shadow: var(--shadow); z-index: 120; font-size: 13px; font-weight: 700; transition: transform 0.25s; }
+    #toast.show { transform: translateX(-50%) translateY(0); }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+
+  <!-- Векторный логотип шеф-повара -->
+  <svg width="0" height="0" style="position:absolute">
+    <defs>
+      <linearGradient id="hfGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FFE082"/><stop offset="100%" stop-color="#D99B16"/></linearGradient>
+      <symbol id="chef-emblem" viewBox="0 0 120 120">
+        <circle cx="60" cy="60" r="56" fill="#132418" stroke="url(#hfGold)" stroke-width="3.5"/>
+        <circle cx="60" cy="60" r="50" fill="none" stroke="rgba(245,184,46,0.35)" stroke-width="1"/>
+        <g stroke="#CBD5E1" stroke-width="2" stroke-linecap="round">
+          <path d="M22 26 L44 48 L39 53 L19 31 Z" fill="#E2E8F0"/>
+          <path d="M98 26 L76 48 L81 53 L101 31 Z" fill="#E2E8F0"/>
+          <path d="M16 20 L23 27" stroke="#92400E" stroke-width="4.5"/>
+          <path d="M104 20 L97 27" stroke="#92400E" stroke-width="4.5"/>
+        </g>
+        <path d="M31 98 C33 81 45 76 60 76 C75 76 87 81 89 98 Z" fill="#FFFFFF"/>
+        <path d="M51 77 L60 88 L69 77" fill="none" stroke="#CBD5E1" stroke-width="1.8"/>
+        <circle cx="54" cy="87" r="1.7" fill="#1E293B"/><circle cx="66" cy="87" r="1.7" fill="#1E293B"/>
+        <path d="M44 51 C44 40 76 40 76 51 L76 61 C76 72 68 77 60 77 C52 77 44 72 44 61 Z" fill="#F2C6A0"/>
+        <path d="M44 57 C44 70 51 78 60 78 C69 78 76 70 76 57 C74 64 69 68 60 68 C51 68 46 64 44 57 Z" fill="#4A2E1B"/>
+        <path d="M52 63 Q60 60 68 63" fill="none" stroke="#4A2E1B" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M55 66 Q60 70 65 66" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="53" cy="54" r="2" fill="#1E1B18"/><circle cx="67" cy="54" r="2" fill="#1E1B18"/>
+        <path d="M42 42 L40 24 C37 15 47 11 53 15 C57 10 63 10 67 15 C73 11 83 15 80 24 L78 42 Z" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/>
+        <rect x="42" y="34" width="36" height="9" rx="2" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+        <rect x="20" y="92" width="80" height="16" rx="8" fill="url(#hfGold)"/>
+        <text x="60" y="103" text-anchor="middle" font-size="9.5" font-weight="900" fill="#12100E" letter-spacing="0.6">HALAL FOOD</text>
+      </symbol>
+    </defs>
+  </svg>
+
+  <div id="toast"></div>
+
+  <!-- ОБЯЗАТЕЛЬНАЯ РЕГИСТРАЦИЯ КЛИЕНТА ПРИ ВХОДЕ -->
+  <div class="gate-overlay" id="authGate">
+    <div class="gate-card">
+      <div style="text-align:center; margin-bottom:12px;">
+        <svg width="74" height="74"><use href="#chef-emblem"/></svg>
+        <div class="eyebrow" style="margin-top:8px;">Халал Фуд · Кызыл-Кия</div>
+        <h2>Представьтесь для входа</h2>
+        <p class="muted" style="font-size:12px;">Укажите реальные данные один раз — это защищает кухню от ложных заказов и ускоряет доставку.</p>
+      </div>
+      <form onsubmit="saveUserAuth(event)">
+        <label for="regFirst">Имя *</label>
+        <input id="regFirst" required minlength="2" maxlength="30" placeholder="Например: Азамат" />
+        <label for="regLast">Фамилия *</label>
+        <input id="regLast" required minlength="2" maxlength="35" placeholder="Например: Алиев" />
+        <label for="regPhone">Номер телефона (WhatsApp) *</label>
+        <input id="regPhone" type="tel" required minlength="9" maxlength="16" placeholder="0555 123 456" />
+        <button type="submit" class="btn primary">Открыть меню</button>
+      </form>
+    </div>
+  </div>
+
+  <header>
+    <div class="nav">
+      <div class="brand">
+        <div class="logo-btn" onclick="handleLogoTap()">
+          <svg width="42" height="42"><use href="#chef-emblem"/></svg>
+        </div>
+        <div>
+          <div class="brand-title" id="uiBrand">Халал Фуд</div>
+          <div class="brand-sub" id="uiCity">Кызыл-Кия • 09:00–23:00</div>
+        </div>
+      </div>
+      <div class="halal-badge">حلال 100% Халал</div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- ВКЛАДКА 1: МЕНЮ -->
+    <section id="tab-menu">
+      <div class="card hero">
+        <div>
+          <div class="eyebrow" id="uiWelcome">Добро пожаловать!</div>
+          <h1 id="uiHeroTitle">Вкус, за которым возвращаются!</h1>
+          <p class="muted" style="color:#E6E2D8; font-size:12px;">Бесплатная доставка по городу от <strong>1000 сом</strong>.</p>
+        </div>
+        <svg class="hero-emblem"><use href="#chef-emblem"/></svg>
+      </div>
+
+      <input id="searchInp" type="search" placeholder="Поиск блюда (Филадельфия, шаурма, Пепперони)..." oninput="renderMenu()" />
+      <div class="cats" id="catBar"></div>
+      <div class="menu-grid" id="menuGrid"></div>
+    </section>
+
+    <!-- ВКЛАДКА 2: КОРЗИНА -->
+    <section id="tab-cart" hidden>
+      <div class="card">
+        <div class="eyebrow">Ваш заказ</div>
+        <h2>Корзина</h2>
+        <div class="free-bar" id="freeDeliveryBar" hidden>
+          <div id="freeDeliveryText">До бесплатной доставки: 1000 сом</div>
+          <div class="bar-track"><div class="bar-fill" id="freeDeliveryFill" style="width:0%"></div></div>
+        </div>
+        <div id="cartItems" style="margin-top:6px;"></div>
+        <div id="cartTotalRow" style="display:flex; justify-content:space-between; align-items:center; margin-top:14px; font-size:17px; font-weight:900;" hidden>
+          <span>Итого:</span>
+          <span style="color:var(--gold);" id="cartTotal">0 сом</span>
+        </div>
+      </div>
+
+      <div class="card" id="checkoutCard" hidden>
+        <div class="eyebrow">Оформление</div>
+        <h2>Подтверждение заказа</h2>
+        <p class="muted" style="font-size:12px; margin-bottom:8px;">Заказчик: <strong id="chkUserSummary" style="color:var(--gold);">—</strong></p>
+
+        <div class="mode-row">
+          <button type="button" class="mode-btn active" id="modeDelivery" onclick="setOrderMode('Доставка')">Доставка</button>
+          <button type="button" class="mode-btn" id="modePickup" onclick="setOrderMode('Самовывоз')">Самовывоз</button>
+        </div>
+
+        <form onsubmit="submitVerifiedOrder(event)">
+          <label for="branchSel">Филиал приготовления</label>
+          <select id="branchSel">
+            <option value="ул. Кулатова, 76 (Муслим кафеси)">Филиал 1: ул. Кулатова, 76 (Муслим кафеси)</option>
+            <option value="ул. Кулатова, 27 (Ресторан Асма)">Филиал 2: ул. Кулатова, 27 (Ресторан Асма)</option>
+          </select>
+
+          <div id="deliveryWrap">
+            <label for="custAddr">Адрес доставки в Кызыл-Кия *</label>
+            <input id="custAddr" placeholder="Улица, дом, квартира / ориентир" />
+          </div>
+
+          <div id="pickupWrap" hidden>
+            <label for="pickupTime">Через сколько заберёте?</label>
+            <select id="pickupTime">
+              <option value="Через 20 минут">Через 20 минут</option>
+              <option value="Через 30 минут">Через 30 минут</option>
+              <option value="Через 45 минут">Через 45 минут</option>
+            </select>
+          </div>
+
+          <label for="orderNote">Комментарий к заказу</label>
+          <textarea id="orderNote" rows="2" placeholder="Например: без лука, поострее, сдача с 1000 с."></textarea>
+
+          <button type="submit" class="btn primary" id="orderSubmitBtn">Оформить заказ</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ВКЛАДКА 3: ФИЛИАЛЫ И ПРОФИЛЬ -->
+    <section id="tab-info" hidden>
+      <div class="card">
+        <div class="eyebrow">Ваш профиль</div>
+        <h2 id="profFullName">—</h2>
+        <p class="muted">Телефон: <strong id="profPhone" style="color:var(--gold);">—</strong></p>
+        <button type="button" class="btn" onclick="reopenGate()">Изменить имя или телефон</button>
+      </div>
+
+      <div class="card">
+        <div class="eyebrow">г. Кызыл-Кия • 09:00–23:00</div>
+        <h2 id="uiInfoBrand">Халал Фуд (@halalfood__kg)</h2>
+        <p class="muted" style="margin-top:6px;">
+          <strong>Филиал 1:</strong> ул. Кулатова, 76 (Муслим кафеси)<br/>
+          <strong>Филиал 2:</strong> ул. Кулатова, 27 (Ресторан Асма)<br/>
+          <strong>Доставка:</strong> Бесплатно по городу от 1000 сом<br/>
+          <strong>Телефоны:</strong> <span style="color:var(--gold);">0557 958 881</span> / <span style="color:var(--gold);">0707 060 901</span>
+        </p>
+        <a class="btn primary" id="callBtn" href="tel:+996557958881">Позвонить 0557 958 881</a>
+        <a class="btn" href="https://www.instagram.com/halalfood__kg" target="_blank">Instagram @halalfood__kg</a>
+      </div>
+    </section>
+
+    <!-- ЗАКРЫТАЯ ПАНЕЛЬ ХОЗЯИНА И РАЗРАБОТЧИКА (5 НАЖАТИЙ НА ЛОГОТИП) -->
+    <section id="tab-admin" hidden>
+      <div class="card" id="adminLockCard">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <div><div class="eyebrow">Доступ ограничен</div><h2>Вход для хозяина / разработчика</h2></div>
+          <button type="button" class="sz-btn" onclick="switchTab('menu')">Закрыть</button>
+        </div>
+        <form onsubmit="unlockAdmin(event)">
+          <label for="adminPinInp">Введите секретный PIN-код</label>
+          <input id="adminPinInp" type="password" inputmode="numeric" required placeholder="••••" />
+          <button type="submit" class="btn primary">Открыть историю заказов</button>
+        </form>
+      </div>
+
+      <div id="adminPanelBody" hidden>
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+            <div><div class="eyebrow">Кабинет владельца</div><h2>История заказов</h2></div>
+            <button type="button" class="sz-btn" onclick="lockAndExitAdmin()">Выйти</button>
+          </div>
+          <div class="mode-row">
+            <button type="button" class="mode-btn active" id="admTabHist" onclick="switchAdminSub('hist')">Заказы</button>
+            <button type="button" class="mode-btn" id="admTabCfg" onclick="switchAdminSub('cfg')">Настройки и база</button>
+          </div>
+
+          <div id="admHistBox" style="margin-top:12px;">
+            <button type="button" class="sz-btn" onclick="loadOrderHistory()">Обновить список</button>
+            <div id="ordersHistoryList"></div>
+          </div>
+
+          <div id="admCfgBox" hidden>
+            <form onsubmit="saveCustomBrand(event)">
+                            <label>Название заведения</label><input id="edBrand" required />
+              <label>Главный заголовок</label><input id="edTitle" required />
+              <label>WhatsApp приёма заказов (без +)</label><input id="edWa" required />
+              <label>Ссылка на общую базу Firebase (Realtime DB URL)</label>
+              <input id="edDb" placeholder="https://halalfood-kg-default-rtdb.firebaseio.com" />
+              <label>Новый PIN-код входа в админку</label><input id="edPin" inputmode="numeric" required />
+              <button type="submit" class="btn primary">Сохранить настройки</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="glass-nav-wrap">
+    <nav class="glass-nav">
+      <button type="button" class="nav-pill active" data-nav="menu" onclick="switchTab('menu')"><span>Меню</span></button>
+      <button type="button" class="nav-pill" data-nav="cart" onclick="switchTab('cart')"><span class="badge" id="cartBadge" hidden>0</span><span>Корзина</span></button>
+      <button type="button" class="nav-pill" data-nav="info" onclick="switchTab('info')"><span>Филиалы</span></button>
+    </nav>
+  </div>
+      var activeCat = "Все", cart = {}, orderMode = "Доставка", userProfile = null, taps = 0, tapTimer = null, adminUnlocked = false;
+
+    function initApp() {
+      try { var s = JSON.parse(localStorage.getItem("hf_cfg") || "null"); if (s) Object.assign(CONFIG, s); } catch (e) {}
+      document.title = CONFIG.brand + " · Кызыл-Кия";
+      document.getElementById("uiBrand").textContent = CONFIG.brand;
+      document.getElementById("uiInfoBrand").textContent = CONFIG.brand + " (@halalfood__kg)";
+      document.getElementById("uiHeroTitle").textContent = CONFIG.heroTitle;
+      document.getElementById("callBtn").href = "tel:+" + CONFIG.whatsapp.replace(/\D/g, "");
+
+      try { userProfile = JSON.parse(localStorage.getItem("hf_user") || "null"); } catch (e) {}
+      if (userProfile && userProfile.first && userProfile.phone) {
+        document.getElementById("authGate").hidden = true;
+        applyUserUI();
+      }
+      renderMenu();
+      updateCartUI();
+    }
+
+    function saveUserAuth(e) {
+      e.preventDefault();
+      var first = document.getElementById("regFirst").value.trim();
+      var last = document.getElementById("regLast").value.trim();
+      var rawPhone = document.getElementById("regPhone").value.trim();
+      var digits = rawPhone.replace(/\D/g, "");
+      if (digits.length < 9) { toast("Введите корректный номер телефона (минимум 9 цифр)"); return; }
+      userProfile = { first: first, last: last, phone: rawPhone };
+      try { localStorage.setItem("hf_user", JSON.stringify(userProfile)); } catch (err) {}
+      document.getElementById("authGate").hidden = true;
+      applyUserUI();
+      toast("Добро пожаловать, " + first + "!");
+    }
+
+    function reopenGate() {
+      if (userProfile) {
+        document.getElementById("regFirst").value = userProfile.first;
+        document.getElementById("regLast").value = userProfile.last;
+        document.getElementById("regPhone").value = userProfile.phone;
+      }
+      document.getElementById("authGate").hidden = false;
+    }
+
+    function applyUserUI() {
+      if (!userProfile) return;
+      var full = userProfile.first + " " + userProfile.last;
+      document.getElementById("uiWelcome").textContent = "Салам, " + userProfile.first + "!";
+      document.getElementById("chkUserSummary").textContent = full + " (" + userProfile.phone + ")";
+      document.getElementById("profFullName").textContent = full;
+      document.getElementById("profPhone").textContent = userProfile.phone;
+    }
+
+    function toast(msg) {
+      var t = document.getElementById("toast"); t.textContent = msg; t.classList.add("show");
+      clearTimeout(toast.tm); toast.tm = setTimeout(function() { t.classList.remove("show"); }, 2600);
+    }
+
+    function switchTab(name) {
+      ["menu", "cart", "info", "admin"].forEach(function(id) { document.getElementById("tab-" + id).hidden = (id !== name); });
+      document.querySelectorAll(".nav-pill").forEach(function(b) { b.classList.toggle("active", b.getAttribute("data-nav") === name); });
+      window.scrollTo(0, 0);
+    }
+
+    function renderMenu() {
+      var q = (document.getElementById("searchInp").value || "").trim().toLowerCase();
+      var cats = ["Все"];
+      CONFIG.menu.forEach(function(m) { if (cats.indexOf(m.cat) === -1) cats.push(m.cat); });
+      document.getElementById("catBar").innerHTML = cats.map(function(c) {
+        return '<button type="button" class="cat-btn' + (c === activeCat ? ' active' : '') + '" onclick="activeCat=\'' + c + '\';renderMenu()">' + c + '</button>';
+      }).join("");
+
+      var items = CONFIG.menu.filter(function(m) {
+        return (activeCat === "Все" || m.cat === activeCat) && (!q || m.name.toLowerCase().indexOf(q) !== -1 || m.desc.toLowerCase().indexOf(q) !== -1);
+      });
+
+      document.getElementById("menuGrid").innerHTML = !items.length ? '<p class="muted">Ничего не найдено.</p>' : items.map(function(m) {
+        var btns = m.opts.map(function(o, idx) {
+          var isMain = idx === m.opts.length - 1;
+          var label = m.opts.length === 1 ? "+ В корзину" : o.l;
+          return '<button type="button" class="sz-btn' + (isMain ? ' add' : '') + '" onclick="addCart(' + m.id + ',' + idx + ')">' + label + '</button>';
+        }).join("");
+        return '<div class="dish' + (m.promo ? ' promo' : '') + '"><div class="dish-top"><div class="dish-icon">' + m.icon + '</div><div style="flex:1;"><div class="dish-name">' + m.name + '</div><div class="dish-desc">' + m.desc + '</div></div></div>' +
+          '<div class="dish-bottom"><div class="price">от ' + m.opts[0].p + ' ' + CONFIG.currency + '</div><div class="size-pills">' + btns + '</div></div></div>';
+      }).join("");
+    }
+
+    function addCart(id, optIdx) {
+      var item = CONFIG.menu.find(function(x) { return x.id === id; }); if (!item) return;
+      var opt = item.opts[optIdx] || item.opts[0];
+      var optName = item.opts.length > 1 ? opt.l.split("·")[0].trim() : "";
+      var key = id + "_" + optIdx;
+      if (!cart[key]) cart[key] = { name: item.name, opt: optName, price: opt.p, qty: 0 };
+      cart[key].qty++; updateCartUI();
+      toast("Добавлено: " + item.name + (optName ? " (" + optName + ")" : ""));
+    }
+
+    function changeQty(key, delta) {
+      if (!cart[key]) return; cart[key].qty += delta;
+      if (cart[key].qty <= 0) delete cart[key];
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      var keys = Object.keys(cart), totalQty = 0, totalSum = 0;
+      keys.forEach(function(k) { totalQty += cart[k].qty; totalSum += cart[k].qty * cart[k].price; });
+      var badge = document.getElementById("cartBadge"); badge.hidden = totalQty === 0; badge.textContent = totalQty;
+      var wrap = document.getElementById("cartItems"), bar = document.getElementById("freeDeliveryBar");
+
+      if (!keys.length) {
+        wrap.innerHTML = '<p class="muted">Корзина пока пуста. Выберите блюда в меню.</p>';
+        document.getElementById("cartTotalRow").hidden = true; document.getElementById("checkoutCard").hidden = true; bar.hidden = true; return;
+      }
+
+      bar.hidden = false;
+      var left = Math.max(0, CONFIG.freeDeliveryFrom - totalSum);
+      document.getElementById("freeDeliveryFill").style.width = Math.min(100, Math.round((totalSum / CONFIG.freeDeliveryFrom) * 100)) + "%";
+      document.getElementById("freeDeliveryText").innerHTML = left === 0
+        ? '<strong style="color:#4ADE80;">Бесплатная доставка по Кызыл-Кия!</strong>'
+        : 'До бесплатной доставки добавьте ещё на <strong>' + left + ' ' + CONFIG.currency + '</strong>';
+
+      wrap.innerHTML = keys.map(function(k) {
+        var c = cart[k];
+        return '<div class="cart-row"><div><strong>' + c.name + (c.opt ? ' (' + c.opt + ')' : '') + '</strong><div class="muted">' + c.price + ' × ' + c.qty + ' = ' + (c.price * c.qty) + ' ' + CONFIG.currency + '</div></div>' +
+          '<div class="qty-box"><button type="button" class="qty-btn" onclick="changeQty(\'' + k + '\',-1)">−</button><strong>' + c.qty + '</strong><button type="button" class="qty-btn" onclick="changeQty(\'' + k + '\',1)">+</button></div></div>';
+      }).join("");
+
+      document.getElementById("cartTotalRow").hidden = false; document.getElementById("checkoutCard").hidden = false;
+      document.getElementById("cartTotal").textContent = totalSum + " " + CONFIG.currency;
+    }
+
+    function setOrderMode(m) {
+      orderMode = m;
+      document.getElementById("modeDelivery").classList.toggle("active", m === "Доставка");
+      document.getElementById("modePickup").classList.toggle("active", m === "Самовывоз");
+      document.getElementById("deliveryWrap").hidden = (m !== "Доставка");
+      document.getElementById("pickupWrap").hidden = (m !== "Самовывоз");
+    }
+
+    function submitVerifiedOrder(e) {
+      e.preventDefault();
+      if (!userProfile) { reopenGate(); return; }
+      var keys = Object.keys(cart); if (!keys.length) return;
+
+      var lastTs = Number(localStorage.getItem("hf_last_ord") || 0);
+      if (Date.now() - lastTs < 60000) {
+        toast("Подождите 1 минуту перед оформлением следующего заказа");
+        return;
+      }
+
+      var branch = document.getElementById("branchSel").value;
+      var addr = document.getElementById("custAddr").value.trim();
+      var time = document.getElementById("pickupTime").value;
+      var note = document.getElementById("orderNote").value.trim();
+      if (orderMode === "Доставка" && !addr) { toast("Укажите адрес доставки"); return; }
+
+      var orderCode = "HF-" + Math.floor(1000 + Math.random() * 9000);
+      var sum = 0, itemLines = [];
+      keys.forEach(function(k, i) {
+        var c = cart[k], rowSum = c.qty * c.price; sum += rowSum;
+        itemLines.push((i + 1) + ". " + c.name + (c.opt ? " [" + c.opt + "]" : "") + " × " + c.qty + " = " + rowSum + " " + CONFIG.currency);
+      });
+
+      var orderObj = {
+        id: orderCode,
+        ts: Date.now(),
+        date: new Date().toLocaleString("ru-RU"),
+        client: userProfile.first + " " + userProfile.last,
+        phone: userProfile.phone,
+        branch: branch,
+        mode: orderMode + (orderMode === "Доставка" ? " (" + addr + ")" : " (" + time + ")"),
+        items: itemLines.join("; "),
+        sum: sum,
+        note: note,
+        status: "Новый"
+      };
+
+      try {
+        var hist = JSON.parse(localStorage.getItem("hf_orders") || "[]");
+        hist.unshift(orderObj);
+        localStorage.setItem("hf_orders", JSON.stringify(hist.slice(0, 100)));
+        localStorage.setItem("hf_last_ord", String(Date.now()));
+      } catch (err) {}
+
+      if (CONFIG.dbUrl) {
+        var cleanUrl = CONFIG.dbUrl.replace(/\/+$/, "");
+        fetch(cleanUrl + "/orders/" + orderCode + ".json", {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(orderObj)
+        }).catch(function() {});
+      }
+
+      var waLines = [
+        "🔥 *ЗАКАЗ #" + orderCode + " — " + CONFIG.brand + "*",
+        "👤 Клиент: " + orderObj.client,
+        "📞 Телефон: " + orderObj.phone,
+        "🏪 Филиал: " + branch,
+        "📦 Способ: " + orderObj.mode,
+        ""
+      ].concat(itemLines).concat([
+        "",
+        "💰 *Итого: " + sum + " " + CONFIG.currency + "*" + (sum >= CONFIG.freeDeliveryFrom && orderMode === "Доставка" ? " (Бесплатная доставка)" : "")
+      ]);
+      if (note) waLines.push("💬 Комментарий: " + note);
+
+      cart = {}; updateCartUI();
+      window.open("https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(waLines.join("\n")), "_blank");
+    }
+
+    function handleLogoTap() {
+      taps++; clearTimeout(tapTimer); tapTimer = setTimeout(function() { taps = 0; }, 2200);
+      if (taps >= 5) {
+        taps = 0;
+        switchTab("admin");
+        document.getElementById("adminLockCard").hidden = adminUnlocked;
+        document.getElementById("adminPanelBody").hidden = !adminUnlocked;
+        if (adminUnlocked) loadOrderHistory();
+      }
+    }
+
+    function unlockAdmin(e) {
+      e.preventDefault();
+      if (document.getElementById("adminPinInp").value.trim() === String(CONFIG.adminPin)) {
+        adminUnlocked = true;
+        document.getElementById("adminPinInp").value = "";
+        document.getElementById("adminLockCard").hidden = true;
+        document.getElementById("adminPanelBody").hidden = false;
+        document.getElementById("edBrand").value = CONFIG.brand;
+        document.getElementById("edTitle").value = CONFIG.heroTitle;
+        document.getElementById("edWa").value = CONFIG.whatsapp;
+        document.getElementById("edDb").value = CONFIG.dbUrl || "";
+        document.getElementById("edPin").value = CONFIG.adminPin;
+        loadOrderHistory();
+      } else {
+        toast("Неверный PIN-код");
+      }
+    }
+
+    function lockAndExitAdmin() {
+      adminUnlocked = false;
+      switchTab("menu");
+    }
+
+    function switchAdminSub(sub) {
+      document.getElementById("admTabHist").classList.toggle("active", sub === "hist");
+      document.getElementById("admTabCfg").classList.toggle("active", sub === "cfg");
+      document.getElementById("admHistBox").hidden = (sub !== "hist");
+      document.getElementById("admCfgBox").hidden = (sub !== "cfg");
+    }
+
+    function loadOrderHistory() {
+      var box = document.getElementById("ordersHistoryList");
+      var localOrders = [];
+      try { localOrders = JSON.parse(localStorage.getItem("hf_orders") || "[]"); } catch (e) {}
+
+      if (!CONFIG.dbUrl) {
+        renderOrdersList(localOrders);
+        return;
+      }
+
+      box.innerHTML = '<p class="muted" style="margin-top:10px;">Загрузка заказов из облака...</p>';
+      fetch(CONFIG.dbUrl.replace(/\/+$/, "") + "/orders.json")
+        .then(function(r) { return r.json(); })
+        .then(function(data) {
+          if (!data) { renderOrdersList(localOrders); return; }
+          var cloudOrders = Object.keys(data).map(function(k) { return data[k]; }).sort(function(a, b) { return (b.ts || 0) - (a.ts || 0); });
+          renderOrdersList(cloudOrders);
+        })
+        .catch(function() { renderOrdersList(localOrders); });
+    }
+
+    function renderOrdersList(list) {
+      var box = document.getElementById("ordersHistoryList");
+      if (!list || !list.length) {
+        box.innerHTML = '<p class="muted" style="margin-top:10px;">История заказов пока пуста.</p>';
+        return;
+      }
+      box.innerHTML = list.map(function(o) {
+        var cls = o.status === "Принят" ? " ok" : (o.status === "Ложный" ? " fake" : "");
+        return '<div class="ord-item' + cls + '">' +
+          '<div class="ord-head"><strong>#' + o.id + ' · ' + o.sum + ' ' + CONFIG.currency + '</strong><span class="st-pill' + cls + '">' + o.status + '</span></div>' +
+          '<div class="muted" style="font-size:12px;">' + o.date + '</div>' +
+          '<div style="font-size:13px; margin-top:5px;">👤 <strong>' + o.client + '</strong> · <a href="tel:' + o.phone + '" style="color:var(--gold); font-weight:800;">' + o.phone + '</a></div>' +
+          '<div class="muted" style="font-size:12px; margin-top:3px;">🏪 ' + o.branch + ' | ' + o.mode + '</div>' +
+          '<div style="font-size:12px; margin-top:5px; color:#E7E5E4;">' + o.items + '</div>' +
+          (o.note ? '<div class="muted" style="font-size:12px; margin-top:3px;">💬 ' + o.note + '</div>' : '') +
+          '<div class="ord-actions">' +
+            '<button type="button" class="sz-btn" onclick="setOrderStatus(\'' + o.id + '\',\'Принят\')">✅ Принят</button>' +
+            '<button type="button" class="sz-btn" onclick="setOrderStatus(\'' + o.id + '\',\'Ложный\')">🚫 Ложный</button>' +
+          '</div></div>';
+      }).join("");
+    }
+
+    function setOrderStatus(id, st) {
+      try {
+        var hist = JSON.parse(localStorage.getItem("hf_orders") || "[]");
+        hist.forEach(function(x) { if (x.id === id) x.status = st; });
+        localStorage.setItem("hf_orders", JSON.stringify(hist));
+      } catch (e) {}
+
+      if (CONFIG.dbUrl) {
+        fetch(CONFIG.dbUrl.replace(/\/+$/, "") + "/orders/" + id + "/status.json", {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(st)
+        }).then(loadOrderHistory).catch(loadOrderHistory);
+      } else {
+        loadOrderHistory();
+      }
+      toast("Статус заказа #" + id + ": " + st);
+    }
+
+    function saveCustomBrand(e) {
+      e.preventDefault();
+      CONFIG.brand = document.getElementById("edBrand").value.trim();
+      CONFIG.heroTitle = document.getElementById("edTitle").value.trim();
+      CONFIG.whatsapp = document.getElementById("edWa").value.replace(/\D/g, "");
+      CONFIG.dbUrl = document.getElementById("edDb").value.trim();
+      CONFIG.adminPin = document.getElementById("edPin").value.trim() || "8881";
+      try { localStorage.setItem("hf_cfg", JSON.stringify(CONFIG)); } catch (err) {}
+      initApp(); switchAdminSub("hist"); toast("Настройки сохранены!");
+    }
+
+    initApp();
+  </script>
+</body>
+      </html>
+        
