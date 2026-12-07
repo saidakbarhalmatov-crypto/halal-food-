@@ -1,0 +1,1529 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Халал Фуд · Кызыл-Кия — 100% Халяль доставка еды</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Oswald:wght@600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Oswald', 'sans-serif'],
+          },
+          colors: {
+            charcoal: '#11100E',
+            charcoalCard: '#181613',
+            cream: '#FAF7F2',
+            creamDark: '#F2ECE1',
+            gold: {
+              DEFAULT: '#F5A623',
+              light: '#F8B526',
+              dark: '#D98E14',
+            },
+            terracotta: '#C85A17',
+            ink: '#141311',
+            muted: '#6B655E',
+            borderWarm: '#EFEAE1',
+          },
+          boxShadow: {
+            card: '0 8px 24px -6px rgba(20, 19, 17, 0.06)',
+            cardHover: '0 18px 36px -10px rgba(20, 19, 17, 0.14)',
+            circle: '0 10px 25px -5px rgba(20, 19, 17, 0.08)',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    * { -webkit-tap-highlight-color: transparent; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    @keyframes fadeInScale {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .dish-card-anim {
+      animation: fadeInScale 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+  </style>
+</head>
+<body class="bg-cream text-ink font-sans antialiased selection:bg-gold selection:text-charcoal">
+
+  <!-- Всплывающее уведомление (Toast) -->
+  <div id="toastBox" class="fixed top-5 left-1/2 -translate-x-1/2 -translate-y-28 opacity-0 pointer-events-none z-[120] transition-all duration-300 bg-charcoal text-white border border-gold/50 px-5 py-3 rounded-full shadow-2xl flex items-center gap-2.5 text-sm font-semibold">
+    <svg class="w-4 h-4 text-gold shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="20 6 9 17 4 12" />
+    </svg>
+    <span id="toastText">Добавлено в корзину</span>
+  </div>
+
+  <!-- 1. ВЕРХНЯЯ ПЛАШКА ОБЪЯВЛЕНИЯ -->
+  <div class="bg-gold text-charcoal text-[11px] sm:text-xs font-bold tracking-wide py-2 px-4 text-center">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
+      <span class="inline-flex items-center gap-1.5">
+        <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+          <path d="M9 12l2 2 4-4" />
+        </svg>
+        100% ХАЛЯЛЬ
+      </span>
+      <span class="opacity-50">•</span>
+      <span>БЕСПЛАТНАЯ ДОСТАВКА ПО КЫЗЫЛ-КИЯ ОТ 1000 СОМ</span>
+      <span class="hidden sm:inline opacity-50">•</span>
+      <a href="tel:+996557958881" class="hidden sm:inline-flex items-center gap-1 underline decoration-charcoal/40 hover:decoration-charcoal">
+        ЗАКАЗ: 0557 958 881
+      </a>
+    </div>
+  </div>
+
+  <!-- 2. ЛИПКАЯ ШАПКА САЙТА (#11100E) -->
+  <header class="sticky top-0 z-40 bg-charcoal/95 backdrop-blur-md border-b border-white/10 text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
+      
+      <!-- Логотип слева -->
+      <a href="#top" class="flex items-center gap-3 group shrink-0">
+        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gold flex items-center justify-center text-charcoal shadow-md group-hover:scale-105 transition-transform">
+          <!-- Геометрический SVG-логотип шеф-щита Халал Фуд -->
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 10a4 4 0 0 1-.8-7.9A5 5 0 0 1 12 2a5 5 0 0 1 6.8.1A4 4 0 0 1 18 10v3H6v-3z" />
+            <path d="M6 16h12" />
+            <path d="M7 19h10a2 2 0 0 0 2-2v-1H5v1a2 2 0 0 0 2 2z" />
+          </svg>
+        </div>
+        <div>
+          <div class="font-display font-bold text-xl sm:text-2xl tracking-wider uppercase leading-none text-white">
+            ХАЛАЛ <span class="text-gold">ФУД</span>
+          </div>
+          <div class="text-[10px] font-semibold tracking-widest uppercase text-zinc-400 mt-1">
+            100% ХАЛЯЛЬ · КЫЗЫЛ-КИЯ
+          </div>
+        </div>
+      </a>
+
+      <!-- Навигация по центру (десктоп) -->
+      <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-zinc-300">
+        <a href="#top" class="text-gold font-semibold">Главная</a>
+        <a href="#menu-section" class="hover:text-white transition">Меню</a>
+        <a href="#promo-section" class="hover:text-white transition">Комбо и сеты</a>
+        <a href="#story-section" class="hover:text-white transition">О нас</a>
+        <a href="#reviews-section" class="hover:text-white transition">Отзывы</a>
+        <a href="#contacts-footer" class="hover:text-white transition">Контакты</a>
+      </nav>
+
+      <!-- Правые кнопки управления -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Кнопка быстрого поиска -->
+        <button onclick="focusMenuSearch()" title="Поиск по меню" class="w-10 h-10 rounded-full border border-white/15 hover:border-gold/60 hover:text-gold flex items-center justify-center transition cursor-pointer">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8" />
+            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+          </svg>
+        </button>
+
+        <!-- Переключатель "Режим фото" для предпросмотра своих снимков -->
+        <button id="photoModeBtn" onclick="togglePhotoMode()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-full border border-white/15 hover:border-gold/60 text-xs font-semibold text-zinc-200 transition cursor-pointer">
+          <svg class="w-4 h-4 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="3" />
+            <circle cx="8.5" cy="8.5" r="1.5" />
+            <polyline points="21 15 16 10 5 21" />
+          </svg>
+          <span class="hidden sm:inline" id="photoModeLabel">Режим фото</span>
+        </button>
+
+        <!-- Кнопка корзины со счётчиком -->
+        <button onclick="toggleCart(true)" class="relative w-10 h-10 rounded-full border border-white/15 hover:border-gold/60 hover:text-gold flex items-center justify-center transition cursor-pointer" aria-label="Корзина">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <path d="M16 10a4 4 0 0 1-8 0" />
+          </svg>
+          <span id="headerCartBadge" class="hidden absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-gold text-charcoal text-[10px] font-extrabold flex items-center justify-center">0</span>
+        </button>
+
+        <!-- Золотая кнопка CTA -->
+        <button onclick="toggleCart(true)" class="hidden sm:inline-flex items-center gap-2 bg-gold hover:bg-gold-light text-charcoal font-bold text-xs sm:text-sm px-5 py-2.5 rounded-full shadow-lg shadow-gold/20 transition active:scale-95 cursor-pointer">
+          <span>Заказать онлайн</span>
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="5" y1="12" x2="19" y2="12" />
+            <polyline points="12 5 19 12 12 19" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 3. ГЛАВНЫЙ ТЁМНЫЙ БЛОК (HERO SECTION #11100E) -->
+  <section id="top" class="bg-charcoal text-white relative overflow-hidden">
+    <!-- Тёплое золотистое фоновое свечение -->
+    <div class="absolute top-1/2 right-0 -translate-y-1/2 w-[520px] h-[520px] rounded-full bg-gold/15 blur-[130px] pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+        
+        <!-- Левая колонка: Текст и кнопки -->
+        <div class="lg:col-span-6 space-y-6 relative z-10">
+          <div class="inline-flex items-center gap-2 text-gold text-xs font-bold tracking-[0.18em] uppercase">
+            <span class="w-6 h-[2px] bg-gold"></span>
+            <span>ВКУСНАЯ ЕДА · ХОРОШЕЕ НАСТРОЕНИЕ</span>
+          </div>
+
+          <h1 class="font-display font-bold text-4xl sm:text-6xl lg:text-[64px] uppercase tracking-tight leading-[1.03]">
+            ЕДА, КОТОРАЯ <span class="text-gold">ОБЪЕДИНЯЕТ</span> ЛЮДЕЙ
+          </h1>
+
+          <p class="text-zinc-300 text-sm sm:text-base leading-relaxed max-w-xl">
+            Сочные бургеры, горячая шаурма, свежие суши и роллы, пицца на пышном тесте — готовим с душой и строго по стандарту 100% Халяль в Кызыл-Кия.
+          </p>
+
+          <!-- Две CTA кнопки -->
+          <div class="flex flex-wrap items-center gap-3.5 pt-1">
+            <button onclick="toggleCart(true)" class="inline-flex items-center gap-2.5 bg-gold hover:bg-gold-light text-charcoal font-bold text-sm px-7 py-3.5 rounded-full shadow-lg shadow-gold/25 transition active:scale-95 cursor-pointer">
+              <span>Заказать онлайн</span>
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12" />
+                <polyline points="12 5 19 12 12 19" />
+              </svg>
+            </button>
+            <a href="#menu-section" class="inline-flex items-center justify-center border border-white/25 hover:border-gold hover:text-gold text-white font-semibold text-sm px-7 py-3.5 rounded-full transition">
+              Смотреть меню
+            </a>
+          </div>
+
+          <!-- Полоса из 4 мини-преимуществ внизу левой колонки -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-6 border-t border-white/10">
+            <div class="flex items-start gap-2.5">
+              <svg class="w-5 h-5 text-gold shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
+                <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
+              </svg>
+              <div>
+                <div class="text-xs font-bold text-white leading-tight">Свежие</div>
+                <div class="text-[11px] text-zinc-400">продукты</div>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-2.5">
+              <svg class="w-5 h-5 text-gold shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                <path d="M9 12l2 2 4-4" />
+              </svg>
+              <div>
+                <div class="text-xs font-bold text-white leading-tight">100%</div>
+                <div class="text-[11px] text-zinc-400">Халяль</div>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-2.5">
+              <svg class="w-5 h-5 text-gold shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+              </svg>
+              <div>
+                <div class="text-xs font-bold text-white leading-tight">Выбор</div>
+                <div class="text-[11px] text-zinc-400">Кызыл-Кии</div>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-2.5">
+              <svg class="w-5 h-5 text-gold shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+              </svg>
+              <div>
+                <div class="text-xs font-bold text-white leading-tight">4.9 / 5</div>
+                <div class="text-[11px] text-zinc-400">Рейтинг гостей</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Правая колонка: Студийная композиция блюд и рукописный SVG-стикер -->
+        <div class="lg:col-span-6 relative">
+          <!-- Рукописная SVG-выноска в стиле референса -->
+          <div class="hidden sm:flex items-center gap-2 absolute -top-4 left-4 z-20 bg-charcoalCard/90 border border-gold/40 backdrop-blur-md px-4 py-2.5 rounded-2xl shadow-xl -rotate-3">
+            <svg class="w-6 h-6 text-gold shrink-0" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M6 10 C16 8, 22 14, 26 26" />
+              <polyline points="20 23 26 27 29 20" />
+            </svg>
+            <div class="text-xs leading-tight">
+              <div class="font-bold text-gold">Готовим после заказа</div>
+              <div class="text-zinc-300 text-[11px]">100% Халяль · Горячим к столу</div>
+            </div>
+          </div>
+
+          <div class="relative rounded-3xl overflow-hidden border border-white/10 shadow-2xl bg-charcoalCard aspect-[4/3]">
+            <img
+              src="https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=1100&q=85"
+              alt="Сочный бургер и хрустящий картофель фри Халал Фуд"
+              class="w-full h-full object-cover object-center"
+              onerror="this.style.display='none'"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-charcoal via-transparent to-transparent opacity-70"></div>
+            
+            <!-- Мини-карточка второго блюда поверх композиции -->
+            <div class="absolute bottom-4 left-4 right-4 sm:right-auto bg-charcoal/90 backdrop-blur-md border border-white/15 rounded-2xl p-3 flex items-center gap-3 shadow-xl">
+              <img
+                src="https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=240&q=80"
+                alt="Роллы Филадельфия"
+                class="w-14 h-14 rounded-xl object-cover shrink-0 border border-gold/40"
+                onerror="this.style.display='none'"
+              />
+              <div>
+                <div class="text-[10px] font-bold uppercase tracking-wider text-gold">Бургеры · Шаурма · Суши</div>
+                <div class="text-sm font-bold text-white">Большое меню для всей семьи</div>
+                <div class="text-xs text-zinc-400">Доставка 30–45 мин по Кызыл-Кия</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. КРУГЛЫЕ КАТЕГОРИИ ("ОТДЕЛЫ НАШЕГО МЕНЮ" на кремовом фоне #FAF7F2) -->
+  <section class="pt-14 pb-8 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-8">
+      <div>
+        <div class="text-xs font-bold uppercase tracking-[0.16em] text-terracotta mb-1.5">
+          ОТДЕЛЫ НАШЕГО МЕНЮ
+        </div>
+        <h2 class="font-display font-bold text-3xl sm:text-4xl text-ink tracking-tight">
+          Блюда на любой вкус
+        </h2>
+      </div>
+      <button onclick="selectCategory('Все')" class="inline-flex items-center gap-1.5 text-sm font-bold text-ink hover:text-terracotta transition self-start sm:self-auto cursor-pointer">
+        <span>Все позиции</span>
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="5" y1="12" x2="19" y2="12" />
+          <polyline points="12 5 19 12 12 19" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Горизонтальная лента круглых белых медальонов с SVG-иллюстрациями -->
+    <div id="categoryCircles" class="flex items-start gap-5 sm:gap-7 overflow-x-auto no-scrollbar pb-4 pt-1 px-1">
+      <!-- Рендерится из JS -->
+    </div>
+  </section>
+
+  <!-- 5. СЕТКА МЕНЮ ("ВЫБОР ГОСТЕЙ" — фото сверху, название и детали снизу) -->
+  <section id="menu-section" class="py-8 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    
+    <!-- Плашка уведомления, когда включён "Режим фото" -->
+    <div id="photoModeBanner" class="hidden mb-6 bg-white border-2 border-gold rounded-2xl p-4 sm:p-5 shadow-card flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gold text-charcoal flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
+            <circle cx="12" cy="13" r="4" />
+          </svg>
+        </div>
+        <div>
+          <div class="font-bold text-sm text-ink">Режим примерки ваших фотографий активен</div>
+          <div class="text-xs text-muted">Нажмите «Загрузить фото» на любой карточке блюда, чтобы подставить свой снимок.</div>
+        </div>
+      </div>
+      <button onclick="togglePhotoMode()" class="px-4 py-2 rounded-full bg-charcoal text-white text-xs font-bold hover:bg-zinc-800 transition self-start sm:self-auto cursor-pointer">
+        Завершить
+      </button>
+    </div>
+
+    <!-- Заголовок отдела и строка поиска -->
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+      <div>
+        <div class="text-xs font-bold uppercase tracking-[0.16em] text-terracotta mb-1.5" id="menuSectionEyebrow">
+          ВЫБОР ГОСТЕЙ
+        </div>
+        <h2 class="font-display font-bold text-3xl sm:text-4xl text-ink tracking-tight" id="menuSectionTitle">
+          Хиты продаж и меню
+        </h2>
+      </div>
+
+      <!-- Поиск по блюдам -->
+      <div class="relative w-full md:w-80">
+        <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-muted">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8" />
+            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+          </svg>
+        </div>
+        <input
+          type="text"
+          id="menuSearchInput"
+          oninput="renderMenuGrid()"
+          placeholder="Поиск: бургер, Филадельфия, шаурма..."
+          class="w-full pl-11 pr-9 py-3 bg-white border border-borderWarm focus:border-gold rounded-full text-sm text-ink placeholder-muted outline-none shadow-xs transition"
+        />
+        <button id="clearSearchBtn" onclick="clearMenuSearch()" class="hidden absolute inset-y-0 right-0 pr-3.5 flex items-center text-muted hover:text-ink cursor-pointer">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- 4-колоночная сетка карточек блюд -->
+    <div id="menuCardsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <!-- Карточки рендерятся из JS -->
+    </div>
+
+    <!-- Сообщение, если поиск не дал результатов -->
+    <div id="emptySearchBox" class="hidden bg-white border border-borderWarm rounded-3xl p-12 text-center shadow-card">
+      <div class="w-14 h-14 rounded-2xl bg-cream mx-auto mb-3 flex items-center justify-center text-muted">
+        <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8" />
+          <line x1="21" y1="21" x2="16.65" y2="16.65" />
+        </svg>
+      </div>
+      <h3 class="font-bold text-lg text-ink">Ничего не найдено</h3>
+      <p class="text-sm text-muted mt-1">Попробуйте изменить запрос или выберите другой отдел меню.</p>
+      <button onclick="resetMenuFilters()" class="mt-4 px-6 py-2.5 rounded-full bg-charcoal text-white text-xs font-bold hover:bg-zinc-800 transition cursor-pointer">
+        Показать всё меню
+      </button>
+    </div>
+  </section>
+
+  <!-- 6. ДВОЙНЫЕ ПРОМО-БАННЕРЫ (SPLIT PROMO BANNERS) -->
+  <section id="promo-section" class="py-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      
+      <!-- Левый тёмный промо-баннер -->
+      <div class="bg-ink text-white rounded-3xl p-7 sm:p-9 relative overflow-hidden flex flex-col sm:flex-row items-center justify-between gap-6 shadow-xl">
+        <div class="relative z-10 space-y-3.5 max-w-xs">
+          <span class="inline-block text-[11px] font-bold uppercase tracking-widest text-gold">ДЛЯ КОМПАНИИ И СЕМЬИ</span>
+          <h3 class="font-display font-bold text-3xl sm:text-4xl uppercase leading-none">
+            КОМБО <span class="text-gold">ВЫГОДНЕЕ</span>
+          </h3>
+          <p class="text-zinc-300 text-xs sm:text-sm leading-relaxed">
+            Бургер или пицца + картофель фри + напиток = идеальный набор по специальной цене.
+          </p>
+          <div class="pt-1">
+            <button onclick="jumpToCategory('Комбо')" class="inline-flex items-center gap-2 bg-gold hover:bg-gold-light text-charcoal font-bold text-xs sm:text-sm px-6 py-3 rounded-full transition active:scale-95 cursor-pointer">
+              <span>Смотреть комбо</span>
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <line x1="5" y1="12" x2="19" y2="12" />
+                <polyline points="12 5 19 12 12 19" />
+              </svg>
+            </button>
+          </div>
+        </div>
+        <div class="w-44 h-44 sm:w-48 sm:h-48 rounded-2xl overflow-hidden shrink-0 border border-white/10 shadow-lg">
+          <img
+            src="https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?auto=format&fit=crop&w=500&q=80"
+            alt="Комбо наборы Халал Фуд"
+            class="w-full h-full object-cover"
+            onerror="this.style.display='none'"
+          />
+        </div>
+      </div>
+
+      <!-- Правый тёплый кремовый промо-баннер -->
+      <div class="bg-creamDark text-ink border border-borderWarm rounded-3xl p-7 sm:p-9 relative overflow-hidden flex flex-col sm:flex-row items-center justify-between gap-6 shadow-card">
+        <div class="relative z-10 space-y-3.5 max-w-xs">
+          <span class="inline-block text-[11px] font-bold uppercase tracking-widest text-terracotta">ЯПОНСКАЯ КУХНЯ ХАЛЯЛЬ</span>
+          <h3 class="font-display font-bold text-3xl sm:text-4xl uppercase leading-none text-ink">
+            СВЕЖИЕ СУШИ <span class="text-terracotta">И СЕТЫ</span>
+          </h3>
+          <p class="text-muted text-xs sm:text-sm leading-relaxed">
+            Нежный лосось, творожный сыр и горячая темпура на любой вкус — от 20 до 70 кусочков.
+          </p>
+          <div class="pt-1">
+            <button onclick="jumpToCategory('Сеты')" class="inline-flex items-center gap-2 bg-charcoal hover:bg-zinc-800 text-white font-bold text-xs sm:text-sm px-6 py-3 rounded-full transition active:scale-95 cursor-pointer">
+              <span>Открыть сеты</span>
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <line x1="5" y1="12" x2="19" y2="12" />
+                <polyline points="12 5 19 12 12 19" />
+              </svg>
+            </button>
+          </div>
+        </div>
+        <div class="w-44 h-44 sm:w-48 sm:h-48 rounded-2xl overflow-hidden shrink-0 border border-borderWarm shadow-md">
+          <img
+            src="https://images.unsplash.com/photo-1611143669185-af224c5e3252?auto=format&fit=crop&w=500&q=80"
+            alt="Свежие суши и сеты Халал Фуд"
+            class="w-full h-full object-cover"
+            onerror="this.style.display='none'"
+          />
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 7. ПОЛОСА ИЗ 4 ПРЕИМУЩЕСТВ КАЧЕСТВА (БЕЛАЯ ПОЛОСА #FFFFFF) -->
+  <section class="bg-white border-y border-borderWarm py-10 my-4">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+        
+        <div class="flex items-start gap-4">
+          <div class="w-12 h-12 rounded-2xl bg-cream border border-borderWarm flex items-center justify-center text-terracotta shrink-0">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2c.5 3.5-1.5 5.5-1.5 5.5s2.5-.5 4 2c1.2 2 .8 4.8-.8 6.5-1.4 1.5-3.6 2-5.4 1.2-2.2-.9-3.5-3.3-3.1-5.8.4-2.5 2.4-4.7 4.2-6.8C10.5 3.5 11.4 2.6 12 2z" />
+            </svg>
+          </div>
+          <div>
+            <h4 class="font-bold text-sm text-ink">Готовим после заказа</h4>
+            <p class="text-xs text-muted mt-1 leading-relaxed">Всегда горячее и свежее — никаких разогретых заготовок.</p>
+          </div>
+        </div>
+
+        <div class="flex items-start gap-4">
+          <div class="w-12 h-12 rounded-2xl bg-cream border border-borderWarm flex items-center justify-center text-emerald-600 shrink-0">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              <path d="M9 12l2 2 4-4" />
+            </svg>
+          </div>
+          <div>
+            <h4 class="font-bold text-sm text-ink">100% Халяль</h4>
+            <p class="text-xs text-muted mt-1 leading-relaxed">Сертифицированное мясо и отборные продукты каждый день.</p>
+          </div>
+        </div>
+
+        <div class="flex items-start gap-4">
+          <div class="w-12 h-12 rounded-2xl bg-cream border border-borderWarm flex items-center justify-center text-gold-dark shrink-0">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+              <circle cx="12" cy="10" r="3" />
+            </svg>
+          </div>
+          <div>
+            <h4 class="font-bold text-sm text-ink">2 филиала в Кызыл-Кия</h4>
+            <p class="text-xs text-muted mt-1 leading-relaxed">ул. Кулатова, 76 и ул. Кулатова, 27 — удобно забрать с собой.</p>
+          </div>
+        </div>
+
+        <div class="flex items-start gap-4">
+          <div class="w-12 h-12 rounded-2xl bg-cream border border-borderWarm flex items-center justify-center text-terracotta shrink-0">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="1" y="3" width="15" height="13" rx="2" />
+              <polygon points="16 8 20 8 23 11 23 16 16 16 16 8" />
+              <circle cx="5.5" cy="18.5" r="2.5" />
+              <circle cx="18.5" cy="18.5" r="2.5" />
+            </svg>
+          </div>
+          <div>
+            <h4 class="font-bold text-sm text-ink">Бесплатная доставка</h4>
+            <p class="text-xs text-muted mt-1 leading-relaxed">По городу Кызыл-Кия при заказе от 1000 сом.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. СЕКЦИЯ "НАША ИСТОРИЯ" (SPLIT SECTION) -->
+  <section id="story-section" class="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+      
+      <!-- Левая карточка с атмосферным фото и типографикой -->
+      <div class="lg:col-span-6">
+        <div class="relative rounded-3xl overflow-hidden shadow-xl aspect-[16/11] bg-charcoal">
+          <img
+            src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1000&q=80"
+            alt="Атмосфера кафе Халал Фуд в Кызыл-Кия"
+            class="w-full h-full object-cover opacity-80"
+            onerror="this.style.display='none'"
+          />
+          <div class="absolute inset-0 bg-gradient-to-tr from-charcoal/90 via-charcoal/35 to-transparent"></div>
+          <div class="absolute bottom-6 left-6 sm:bottom-8 sm:left-8">
+            <div class="font-display font-bold text-3xl sm:text-5xl uppercase text-white leading-[1.05] tracking-tight">
+              ХОРОШАЯ ЕДА ·<br /><span class="text-gold">ХОРОШИЕ ЛЮДИ</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Правая колонка с рассказом и SVG-скетчем -->
+      <div class="lg:col-span-6 space-y-5 relative">
+        <div class="text-xs font-bold uppercase tracking-[0.16em] text-terracotta">
+          НАША ИСТОРИЯ
+        </div>
+        <h2 class="font-display font-bold text-3xl sm:text-5xl text-ink uppercase leading-tight">
+          Больше, чем просто быстрая еда
+        </h2>
+        <p class="text-muted text-sm sm:text-base leading-relaxed">
+          Мы открыли <strong class="text-ink">«Халал Фуд»</strong> в Кызыл-Кия с простой и честной идеей — готовить любимые блюда так, чтобы ими можно было угостить самых близких. Отборное халяльное мясо, свежие овощи, щедрые порции и чистота на кухне — основа каждого нашего заказа.
+        </p>
+
+        <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
+          <a href="#contacts-footer" class="inline-flex items-center gap-2 bg-gold hover:bg-gold-light text-charcoal font-bold text-sm px-7 py-3.5 rounded-full shadow-md shadow-gold/20 transition">
+            <span>Наши филиалы</span>
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <line x1="5" y1="12" x2="19" y2="12" />
+              <polyline points="12 5 19 12 12 19" />
+            </svg>
+          </a>
+
+          <!-- Декоративный векторный скетч бургера и ролла -->
+          <div class="flex items-center gap-3 text-muted/70">
+            <svg class="w-14 h-14" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 28C12 17 21 10 32 10s20 7 20 18H12z" />
+              <circle cx="25" cy="19" r="1.2" fill="currentColor" />
+              <circle cx="33" cy="16" r="1.2" fill="currentColor" />
+              <circle cx="40" cy="20" r="1.2" fill="currentColor" />
+              <path d="M10 34c4 0 5 3 9 3s5-3 9-3 5 3 9 3 5-3 9-3 5 3 8 3" />
+              <rect x="11" y="40" width="42" height="6" rx="3" />
+              <path d="M13 49h38v3a4 4 0 0 1-4 4H17a4 4 0 0 1-4-4v-3z" />
+            </svg>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 9. ОТЗЫВЫ ГОСТЕЙ ("ОТЗЫВЫ ГОСТЕЙ" на #FAF7F2) -->
+  <section id="reviews-section" class="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="mb-8">
+      <div class="text-xs font-bold uppercase tracking-[0.16em] text-terracotta mb-1.5">
+        РЕАЛЬНЫЕ ГОСТИ
+      </div>
+      <h2 class="font-display font-bold text-3xl sm:text-4xl text-ink tracking-tight">
+        Что говорят наши клиенты
+      </h2>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      
+      <!-- Отзыв 1 -->
+      <div class="bg-white border border-borderWarm rounded-2xl p-6 shadow-card flex flex-col justify-between gap-5">
+        <p class="text-sm text-ink leading-relaxed font-medium">
+          «Лучшая шаурма и пицца в Кызыл-Кия! Всегда привозят горячими, мяса не жалеют, а главное — 100% Халяль и очень вежливые курьеры.»
+        </p>
+        <div class="flex items-center justify-between pt-3 border-t border-borderWarm">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-creamDark border border-borderWarm flex items-center justify-center text-ink">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                <circle cx="12" cy="7" r="4" />
+              </svg>
+            </div>
+            <div>
+              <div class="text-xs font-bold text-ink">Азамат Каримов</div>
+              <div class="text-[11px] text-muted">г. Кызыл-Кия</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-0.5 text-gold" aria-label="5 из 5 звёзд">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Отзыв 2 -->
+      <div class="bg-white border border-borderWarm rounded-2xl p-6 shadow-card flex flex-col justify-between gap-5">
+        <p class="text-sm text-ink leading-relaxed font-medium">
+          «Заказывали семейный комбо-набор и запечённые роллы Филадельфия. Всё свежее, аккуратно упаковано, привезли за 35 минут прямо к дому.»
+        </p>
+        <div class="flex items-center justify-between pt-3 border-t border-borderWarm">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-creamDark border border-borderWarm flex items-center justify-center text-ink">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                <circle cx="12" cy="7" r="4" />
+              </svg>
+            </div>
+            <div>
+              <div class="text-xs font-bold text-ink">Айгерим Сулайманова</div>
+              <div class="text-[11px] text-muted">г. Кызыл-Кия</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-0.5 text-gold" aria-label="5 из 5 звёзд">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Отзыв 3 -->
+      <div class="bg-white border border-borderWarm rounded-2xl p-6 shadow-card flex flex-col justify-between gap-5">
+        <p class="text-sm text-ink leading-relaxed font-medium">
+          «Двойной говяжий бургер и хрустящие крылышки просто топ. Удобно оформлять заказ прямо через сайт в WhatsApp — ничего не путают.»
+        </p>
+        <div class="flex items-center justify-between pt-3 border-t border-borderWarm">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-creamDark border border-borderWarm flex items-center justify-center text-ink">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                <circle cx="12" cy="7" r="4" />
+              </svg>
+            </div>
+            <div>
+              <div class="text-xs font-bold text-ink">Бектур Осмонов</div>
+              <div class="text-[11px] text-muted">г. Кызыл-Кия</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-0.5 text-gold" aria-label="5 из 5 звёзд">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 10. ТЁМНЫЙ ПОДВАЛ САЙТА (#11100E) -->
+  <footer id="contacts-footer" class="bg-charcoal text-white mt-10">
+    <!-- Верхний CTA-блок подвала -->
+    <div class="border-b border-white/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col md:flex-row items-center justify-between gap-6">
+        <div>
+          <h3 class="font-display font-bold text-2xl sm:text-3xl uppercase tracking-tight">
+            Заказывайте напрямую в <span class="text-gold">WhatsApp</span>
+          </h3>
+          <p class="text-zinc-400 text-sm mt-1">
+            Соберите корзину на сайте или напишите нам — доставка по Кызыл-Кия от 1000 сом бесплатно.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-3">
+          <button onclick="toggleCart(true)" class="inline-flex items-center gap-2 bg-gold hover:bg-gold-light text-charcoal font-bold text-sm px-7 py-3.5 rounded-full shadow-lg shadow-gold/20 transition cursor-pointer">
+            <span>Оформить заказ</span>
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <line x1="5" y1="12" x2="19" y2="12" />
+              <polyline points="12 5 19 12 12 19" />
+            </svg>
+          </button>
+          <a href="https://wa.me/996557958881" target="_blank" rel="noopener" class="inline-flex items-center gap-2 border border-white/20 hover:border-gold text-white font-semibold text-sm px-6 py-3.5 rounded-full transition">
+            <span>Написать в WhatsApp</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Колонки подвала -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+        
+        <!-- О бренде -->
+        <div class="space-y-3">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-lg bg-gold text-charcoal flex items-center justify-center">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M6 10a4 4 0 0 1-.8-7.9A5 5 0 0 1 12 2a5 5 0 0 1 6.8.1A4 4 0 0 1 18 10v3H6v-3z" />
+                <path d="M7 19h10a2 2 0 0 0 2-2v-1H5v1a2 2 0 0 0 2 2z" />
+              </svg>
+            </div>
+            <span class="font-display font-bold text-xl uppercase">ХАЛАЛ <span class="text-gold">ФУД</span></span>
+          </div>
+          <p class="text-xs text-zinc-400 leading-relaxed">
+            Сеть халяльного быстрого питания и доставки в г. Кызыл-Кия. Бургеры, шаурма, суши-роллы, пицца и комбо-наборы.
+          </p>
+        </div>
+
+        <!-- Разделы -->
+        <div>
+          <h4 class="font-bold text-sm uppercase tracking-wider text-gold mb-3">Навигация</h4>
+          <ul class="space-y-2 text-xs text-zinc-400">
+            <li><a href="#top" class="hover:text-white transition">Главная</a></li>
+            <li><a href="#menu-section" class="hover:text-white transition">Меню блюд</a></li>
+            <li><a href="#promo-section" class="hover:text-white transition">Комбо и суши-сеты</a></li>
+            <li><a href="#story-section" class="hover:text-white transition">О нас</a></li>
+            <li><a href="#reviews-section" class="hover:text-white transition">Отзывы гостей</a></li>
+          </ul>
+        </div>
+
+        <!-- Филиалы -->
+        <div>
+          <h4 class="font-bold text-sm uppercase tracking-wider text-gold mb-3">Наши филиалы</h4>
+          <ul class="space-y-2.5 text-xs text-zinc-400">
+            <li class="flex items-start gap-2">
+              <svg class="w-4 h-4 text-gold shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                <circle cx="12" cy="10" r="3" />
+              </svg>
+              <span>г. Кызыл-Кия, ул. Кулатова, 76</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <svg class="w-4 h-4 text-gold shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                <circle cx="12" cy="10" r="3" />
+              </svg>
+              <span>г. Кызыл-Кия, ул. Кулатова, 27</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <svg class="w-4 h-4 text-gold shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10" />
+                <polyline points="12 6 12 12 16 14" />
+              </svg>
+              <span>Ежедневно: 09:00 – 23:00</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Контакты -->
+        <div>
+          <h4 class="font-bold text-sm uppercase tracking-wider text-gold mb-3">Телефоны заказа</h4>
+          <div class="space-y-2 text-sm font-bold">
+            <a href="tel:+996557958881" class="block hover:text-gold transition">0557 958 881</a>
+            <a href="tel:+996707060901" class="block hover:text-gold transition">0707 060 901</a>
+          </div>
+          <p class="text-[11px] text-zinc-500 mt-3">Instagram: @halalfood__kg</p>
+        </div>
+
+      </div>
+
+      <div class="border-t border-white/10 mt-10 pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-zinc-500">
+        <span>© 2026 Халал Фуд · Кызыл-Кия. Все права защищены.</span>
+        <span>100% Халяль продукция</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ВЫЕЗЖАЮЩАЯ КОРЗИНА И ОФОРМЛЕНИЕ ЗАКАЗА В WHATSAPP -->
+  <div id="cartBackdrop" onclick="toggleCart(false)" class="fixed inset-0 bg-black/60 backdrop-blur-xs z-50 hidden opacity-0 transition-opacity duration-300"></div>
+
+  <aside id="cartDrawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-white z-50 shadow-2xl translate-x-full transition-transform duration-300 ease-out flex flex-col">
+    <!-- Шапка корзины -->
+    <div class="px-6 py-5 bg-charcoal text-white flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-gold text-charcoal flex items-center justify-center">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <path d="M16 10a4 4 0 0 1-8 0" />
+          </svg>
+        </div>
+        <div>
+          <h3 class="font-display font-bold text-lg uppercase leading-none">Ваш заказ</h3>
+          <p id="cartSubtitle" class="text-xs text-zinc-400 mt-1">Корзина пуста</p>
+        </div>
+      </div>
+      <button onclick="toggleCart(false)" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition cursor-pointer">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Прогресс бесплатной доставки -->
+    <div id="freeShipBar" class="hidden px-6 py-3 bg-cream border-b border-borderWarm">
+      <div class="text-xs font-semibold text-ink" id="freeShipText">До бесплатной доставки: 1000 с.</div>
+      <div class="w-full h-2 bg-borderWarm rounded-full overflow-hidden mt-1.5">
+        <div id="freeShipFill" class="h-full bg-emerald-600 transition-all duration-300" style="width: 0%"></div>
+      </div>
+    </div>
+
+    <!-- Содержимое корзины и форма -->
+    <div class="flex-1 overflow-y-auto p-6 space-y-6">
+      <div id="cartItemsContainer" class="space-y-3">
+        <!-- Позиции заказа -->
+      </div>
+
+      <!-- Форма оформления заказа -->
+      <form id="checkoutForm" onsubmit="return sendOrderToWhatsApp(event);" class="hidden space-y-4 pt-4 border-t border-borderWarm">
+        <div class="text-xs font-bold uppercase tracking-wider text-terracotta">Детали получения</div>
+
+        <!-- Переключатель Доставка / Самовывоз -->
+        <div class="grid grid-cols-2 gap-2 p-1 bg-cream rounded-xl border border-borderWarm">
+          <button type="button" id="btnModeDelivery" onclick="setDeliveryMode('Доставка')" class="py-2 rounded-lg text-xs font-bold bg-charcoal text-white transition cursor-pointer">
+            Доставка
+          </button>
+          <button type="button" id="btnModePickup" onclick="setDeliveryMode('Самовывоз')" class="py-2 rounded-lg text-xs font-bold text-muted hover:text-ink transition cursor-pointer">
+            Самовывоз
+          </button>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-muted mb-1">Филиал</label>
+          <select id="branchSelect" class="w-full px-3.5 py-2.5 bg-cream border border-borderWarm rounded-xl text-sm text-ink outline-none focus:border-gold">
+            <option value="ул. Кулатова, 76">ул. Кулатова, 76</option>
+            <option value="ул. Кулатова, 27">ул. Кулатова, 27</option>
+          </select>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-muted mb-1">Ваше имя *</label>
+            <input id="customerName" required placeholder="Например: Саидакбар" class="w-full px-3.5 py-2.5 bg-cream border border-borderWarm rounded-xl text-sm text-ink outline-none focus:border-gold" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-muted mb-1">Телефон *</label>
+            <input id="customerPhone" type="tel" required placeholder="0555 123 456" class="w-full px-3.5 py-2.5 bg-cream border border-borderWarm rounded-xl text-sm text-ink outline-none focus:border-gold" />
+          </div>
+        </div>
+
+        <div id="addressFieldWrap">
+          <label class="block text-xs font-semibold text-muted mb-1">Адрес доставки в Кызыл-Кия *</label>
+          <input id="customerAddress" placeholder="Улица, дом, ориентир" class="w-full px-3.5 py-2.5 bg-cream border border-borderWarm rounded-xl text-sm text-ink outline-none focus:border-gold" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-muted mb-1">Способ оплаты</label>
+          <select id="paymentSelect" class="w-full px-3.5 py-2.5 bg-cream border border-borderWarm rounded-xl text-sm text-ink outline-none focus:border-gold">
+            <option value="Наличными">Наличными</option>
+            <option value="МБанк">МБанк</option>
+            <option value="О!Деньги">О!Деньги</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-muted mb-1">Комментарий (необязательно)</label>
+          <input id="orderComment" placeholder="Пожелания к заказу..." class="w-full px-3.5 py-2.5 bg-cream border border-borderWarm rounded-xl text-sm text-ink outline-none focus:border-gold" />
+        </div>
+      </form>
+    </div>
+
+    <!-- Подвал корзины с итоговой суммой -->
+    <div id="cartDrawerFooter" class="hidden p-6 bg-cream border-t border-borderWarm space-y-3">
+      <div class="flex items-center justify-between text-base font-extrabold text-ink">
+        <span>Итого к оплате:</span>
+        <span id="cartTotalAmount" class="text-xl text-terracotta">0 с.</span>
+      </div>
+      <button type="submit" form="checkoutForm" class="w-full py-3.5 px-6 rounded-full bg-gold hover:bg-gold-light text-charcoal font-bold text-sm shadow-lg shadow-gold/25 flex items-center justify-center gap-2 transition active:scale-95 cursor-pointer">
+        <span>Оформить заказ в WhatsApp</span>
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <line x1="5" y1="12" x2="19" y2="12" />
+          <polyline points="12 5 19 12 12 19" />
+        </svg>
+      </button>
+    </div>
+  </aside>
+
+  <script>
+    const WHATSAPP_PHONE = '996557958881';
+    const FREE_DELIVERY_THRESHOLD = 1000;
+
+    /**
+     * Многоцветные векторные SVG-иллюстрации для круглых категорий меню
+     */
+    const CATEGORY_SVGS = {
+      'Все': `
+        <svg class="w-11 h-11" viewBox="0 0 48 48" fill="none">
+          <rect x="8" y="8" width="13" height="13" rx="4" fill="#F5A623" />
+          <rect x="27" y="8" width="13" height="13" rx="4" fill="#141311" />
+          <rect x="8" y="27" width="13" height="13" rx="4" fill="#141311" />
+          <rect x="27" y="27" width="13" height="13" rx="4" fill="#C85A17" />
+        </svg>
+      `,
+      'Суши и роллы': `
+        <svg class="w-11 h-11" viewBox="0 0 48 48" fill="none">
+          <ellipse cx="24" cy="18" rx="15" ry="8" fill="#18181B" />
+          <path d="M9 18v12c0 4.4 6.7 8 15 8s15-3.6 15-8V18" fill="#27272A" />
+          <ellipse cx="24" cy="18" rx="11" ry="5.2" fill="#FFFFFF" />
+          <ellipse cx="23" cy="18" rx="5.5" ry="2.6" fill="#F97316" />
+          <circle cx="29" cy="17.5" r="1.8" fill="#10B981" />
+        </svg>
+      `,
+      'Бургеры': `
+        <svg class="w-11 h-11" viewBox="0 0 48 48" fill="none">
+          <path d="M9 21C9 13.5 15.7 8 24 8s15 5.5 15 13H9z" fill="#F5A623" />
+          <circle cx="19" cy="14" r="1.2" fill="#FFFBEB" />
+          <circle cx="25" cy="12.5" r="1.2" fill="#FFFBEB" />
+          <circle cx="30" cy="15" r="1.2" fill="#FFFBEB" />
+          <path d="M8 25c3 0 4 2 7 2s4-2 7-2 4 2 7 2 4-2 7-2 3 2 4 2" stroke="#10B981" stroke-width="3" stroke-linecap="round" />
+          <rect x="8" y="29" width="32" height="5" rx="2.5" fill="#5C2D16" />
+          <path d="M10 35h28v2.5a4.5 4.5 0 0 1-4.5 4.5h-19A4.5 4.5 0 0 1 10 37.5V35z" fill="#F5A623" />
+        </svg>
+      `,
+      'Шаурма': `
+        <svg class="w-11 h-11" viewBox="0 0 48 48" fill="none">
+          <path d="M31 8c3.8 3.8 4.4 9.5 1.5 13.3L18.4 38.4c-2.6 3.1-7.2 3.4-10 .6-2.8-2.8-2.5-7.4.6-10L26.1 11.9c3.8-2.9 9.5-2.3 13.3 1.5z" fill="#FDE68A" stroke="#D97706" stroke-width="2" />
+          <path d="M26 13c3 1 6.8 4.8 7.8 7.8" stroke="#EA580C" stroke-width="3" stroke-linecap="round" />
+          <path d="M21 18c2.8 1 6.2 4.4 7.2 7.2" stroke="#10B981" stroke-width="3" stroke-linecap="round" />
+          <path d="M16 23l7 7" stroke="#B45309" stroke-width="2.2" stroke-linecap="round" />
+        </svg>
+      `,
+      'Пиццы': `
+        <svg class="w-11 h-11" viewBox="0 0 48 48" fill="none">
+          <path d="M24 41L8 13c10-5 22-5 32 0L24 41z" fill="#FACC15" />
+          <path d="M8 13c10-5 22-5 32 0" stroke="#EA580C" stroke-width="5" stroke-linecap="round" />
+          <circle cx="21" cy="21" r="2.6" fill="#DC2626" />
+          <circle cx="28" cy="23" r="2.4" fill="#DC2626" />
+          <circle cx="24" cy="30" r="2.5" fill="#DC2626" />
+        </svg>
+      `,
+      'Сеты': `
+        <svg class="w-11 h-11" viewBox="0 0 48 48" fill="none">
+          <rect x="7" y="13" width="34" height="22" rx="5" fill="#18181B" />
+          <circle cx="17" cy="24" r="5" fill="#FFFFFF" />
+          <circle cx="17" cy="24" r="2.3" fill="#F97316" />
+          <circle cx="31" cy="24" r="5" fill="#FFFFFF" />
+          <circle cx="31" cy="24" r="2.3" fill="#10B981" />
+        </svg>
+      `,
+      'Комбо': `
+        <svg class="w-11 h-11" viewBox="0 0 48 48" fill="none">
+          <path d="M11 21h14l-1.8 17H12.8L11 21z" fill="#DC2626" />
+          <rect x="13" y="12" width="2.4" height="9" rx="1" fill="#FACC15" />
+          <rect x="17" y="10" width="2.4" height="11" rx="1" fill="#FACC15" />
+          <rect x="21" y="13" width="2.4" height="8" rx="1" fill="#FACC15" />
+          <path d="M24 28c0-4.5 3.6-8 8-8s8 3.5 8 8H24z" fill="#F5A623" />
+          <rect x="24" y="30" width="16" height="3.2" rx="1.6" fill="#5C2D16" />
+          <path d="M25 34.5h14V36a2.5 2.5 0 0 1-2.5 2.5h-9A2.5 2.5 0 0 1 25 36v-1.5z" fill="#F5A623" />
+        </svg>
+      `,
+      'Закуски и напитки': `
+        <svg class="w-11 h-11" viewBox="0 0 48 48" fill="none">
+          <path d="M29 6l-3 9" stroke="#C85A17" stroke-width="3" stroke-linecap="round" />
+          <path d="M15 16h18l-2.2 22a2.5 2.5 0 0 1-2.5 2.2h-8.6a2.5 2.5 0 0 1-2.5-2.2L15 16z" fill="#F5A623" />
+          <path d="M13 16h22" stroke="#141311" stroke-width="3" stroke-linecap="round" />
+          <circle cx="22" cy="26" r="2.2" fill="#FFFBEB" />
+          <circle cx="27" cy="31" r="1.8" fill="#FFFBEB" />
+        </svg>
+      `
+    };
+
+    const CATEGORIES = [
+      'Все',
+      'Суши и роллы',
+      'Бургеры',
+      'Шаурма',
+      'Пиццы',
+      'Сеты',
+      'Комбо',
+      'Закуски и напитки'
+    ];
+
+    /**
+     * База блюд (12 стартовых позиций across all 7 отделов — легко заменяются на ваши реальные фото и блюда)
+     */
+    const MENU_ITEMS = [
+      {
+        id: 'dish-1',
+        category: 'Бургеры',
+        name: 'Классический говяжий бургер',
+        desc: 'Сочная котлета из 100% халяльной говядины, свежий салат, томаты и фирменный соус.',
+        price: 220,
+        isHit: true,
+        image: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=700&q=80'
+      },
+      {
+        id: 'dish-2',
+        category: 'Бургеры',
+        name: 'Двойной чизбургер Халал',
+        desc: 'Две мраморные котлеты на гриле, двойной сыр чеддер, маринованные огурцы и соус гриль.',
+        price: 290,
+        isHit: true,
+        image: 'https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?auto=format&fit=crop&w=700&q=80'
+      },
+      {
+        id: 'dish-3',
+        category: 'Шаурма',
+        name: 'Шаурма с курицей',
+        desc: 'Нежное куриное филе с вертела, хрустящие овощи, фирменный чесночный соус в лаваше.',
+        price: 220,
+        isHit: true,
+        image: 'https://images.unsplash.com/photo-1626700051175-6818013e1d4f?auto=format&fit=crop&w=700&q=80'
+      },
+      {
+        id: 'dish-4',
+        category: 'Шаурма',
+        name: 'Шаурма с говядиной',
+        desc: 'Сочная говядина на углях, свежие томаты, огурцы, зелень и томатно-пряный соус.',
+        price: 250,
+        isHit: false,
+        image: 'https://images.unsplash.com/photo-1529006557810-274b9b2fc783?auto=format&fit=crop&w=700&q=80'
+      },
+      {
+        id: 'dish-5',
+        category: 'Суши и роллы',
+        name: 'Филадельфия классика',
+        desc: 'Свежий лосось, нежный творожный сыр, хрустящий огурец и отборный рис.',
+        price: 350,
+        isHit: true,
+        image: 'https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=700&q=80'
+      },
+      {
+        id: 'dish-6',
+        category: 'Суши и роллы',
+        name: 'Филадельфия запечённый',
+        desc: 'Тёплый ролл с лососем и творожным сыром под румяной сырной шапочкой и соусом унаги.',
+        price: 360,
+        isHit: false,
+        image: 'https://images.unsplash.com/photo-1553621042-f6e147245754?auto=format&fit=crop&w=700&q=80'
+      },
+      {
+        id: 'dish-7',
+        category: 'Пиццы',
+        name: 'Пицца Пепперони (30 см)',
+        desc: 'Халяльные колбаски пепперони из говядины, тянущаяся моцарелла и томатный соус.',
+        price: 450,
+        isHit: true,
+        image: 'https://images.unsplash.com/photo-1628840042765-356cda07504e?auto=format&fit=crop&w=700&q=80'
+      },
+      {
+        id: 'dish-8',
+        category: 'Пиццы',
+        name: 'Пицца Мясное ассорти (30 см)',
+        desc: 'Говядина, куриное филе, говяжья пепперони, моцарелла и фирменный соус.',
+        price: 500,
+        isHit: false,
+        image: 'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=700&q=80'
+      },
+      {
+        id: 'dish-9',
+        category: 'Сеты',
+        name: 'Сет Мега-Микс (40 шт.)',
+        desc: 'Филадельфия запечённый, жареный краб, цезарь с курицей, калифорния запечённый.',
+        price: 1050,
+        isHit: true,
+        image: 'https://images.unsplash.com/photo-1611143669185-af224c5e3252?auto=format&fit=crop&w=700&q=80'
+      },
+      {
+        id: 'dish-10',
+        category: 'Комбо',
+        name: 'Комбо №1 Для компании',
+        desc: 'Пицца Пепперони 30 см + суши-сет 40 шт. + морс 1 л + куриные наггетсы 6 шт.',
+        price: 1300,
+        isHit: true,
+        image: 'https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=700&q=80'
+      },
+      {
+        id: 'dish-11',
+        category: 'Закуски и напитки',
+        name: 'Картофель фри хрустящий',
+        desc: 'Золотистый картофель фри с морской солью — идеальное дополнение к бургеру или шаурме.',
+        price: 150,
+        isHit: false,
+        image: 'https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=700&q=80'
+      },
+      {
+        id: 'dish-12',
+        category: 'Закуски и напитки',
+        name: 'Куриные крылышки (хрустящие)',
+        desc: 'Сочные халяльные крылышки в золотистой корочке со специями.',
+        price: 290,
+        isHit: false,
+        image: 'https://images.unsplash.com/photo-1562967914-608f82629710?auto=format&fit=crop&w=700&q=80'
+      }
+    ];
+
+    let selectedCategory = 'Все';
+    let cart = {};
+    let photoMode = false;
+    let deliveryMode = 'Доставка';
+
+    function showToast(msg) {
+      const box = document.getElementById('toastBox');
+      document.getElementById('toastText').textContent = msg;
+      box.classList.remove('-translate-y-28', 'opacity-0');
+      box.classList.add('translate-y-0', 'opacity-100');
+      clearTimeout(showToast.timer);
+      showToast.timer = setTimeout(() => {
+        box.classList.add('-translate-y-28', 'opacity-0');
+        box.classList.remove('translate-y-0', 'opacity-100');
+      }, 2200);
+    }
+
+    function focusMenuSearch() {
+      const section = document.getElementById('menu-section');
+      const inp = document.getElementById('menuSearchInput');
+      section.scrollIntoView({ behavior: 'smooth' });
+      setTimeout(() => inp.focus(), 350);
+    }
+
+    function togglePhotoMode() {
+      photoMode = !photoMode;
+      const btn = document.getElementById('photoModeBtn');
+      const banner = document.getElementById('photoModeBanner');
+      const label = document.getElementById('photoModeLabel');
+
+      if (photoMode) {
+        btn.classList.add('bg-gold', 'text-charcoal', 'border-gold');
+        btn.classList.remove('text-zinc-200', 'border-white/15');
+        banner.classList.remove('hidden');
+        label.textContent = 'Выйти из фото';
+      } else {
+        btn.classList.remove('bg-gold', 'text-charcoal', 'border-gold');
+        btn.classList.add('text-zinc-200', 'border-white/15');
+        banner.classList.add('hidden');
+        label.textContent = 'Режим фото';
+      }
+      renderMenuGrid();
+    }
+
+    function handleCustomImage(event, dishId) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const dish = MENU_ITEMS.find(d => d.id === dishId);
+        if (dish) {
+          dish.image = e.target.result;
+          renderMenuGrid();
+          syncCart();
+          showToast('Фото для «' + dish.name + '» обновлено');
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function handleImgFallback(imgEl, category) {
+      const svg = CATEGORY_SVGS[category] || CATEGORY_SVGS['Все'];
+      imgEl.parentElement.innerHTML = `
+        <div class="w-full h-full bg-creamDark flex flex-col items-center justify-center p-4">
+          <div class="scale-125 mb-2">${svg}</div>
+          <span class="text-[11px] font-semibold text-muted">${category}</span>
+        </div>
+      `;
+    }
+
+    function renderCategoryCircles() {
+      const wrap = document.getElementById('categoryCircles');
+      wrap.innerHTML = CATEGORIES.map(cat => {
+        const isActive = selectedCategory === cat;
+        return `
+          <button
+            type="button"
+            onclick="selectCategory('${cat}')"
+            class="group flex flex-col items-center gap-2.5 shrink-0 w-24 sm:w-28 cursor-pointer focus:outline-none"
+          >
+            <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-white shadow-circle flex items-center justify-center transition-all duration-200 ${
+              isActive
+                ? 'ring-4 ring-gold scale-105'
+                : 'border border-borderWarm group-hover:-translate-y-1 group-hover:ring-2 group-hover:ring-gold/50'
+            }">
+              <div class="transition-transform duration-200 group-hover:scale-110">
+                ${CATEGORY_SVGS[cat] || CATEGORY_SVGS['Все']}
+              </div>
+            </div>
+            <span class="text-xs sm:text-[13px] font-bold text-center leading-tight transition-colors ${
+              isActive ? 'text-terracotta' : 'text-ink group-hover:text-terracotta'
+            }">
+              ${cat}
+            </span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectCategory(cat) {
+      selectedCategory = cat;
+      document.getElementById('menuSectionEyebrow').textContent = cat === 'Все' ? 'ВЫБОР ГОСТЕЙ' : 'ОТДЕЛ МЕНЮ';
+      document.getElementById('menuSectionTitle').textContent = cat === 'Все' ? 'Хиты продаж и меню' : cat;
+      renderCategoryCircles();
+      renderMenuGrid();
+    }
+
+    function jumpToCategory(cat) {
+      selectCategory(cat);
+      document.getElementById('menu-section').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function clearMenuSearch() {
+      document.getElementById('menuSearchInput').value = '';
+      renderMenuGrid();
+    }
+
+    function resetMenuFilters() {
+      document.getElementById('menuSearchInput').value = '';
+      selectCategory('Все');
+    }
+
+    function renderMenuGrid() {
+      const inp = document.getElementById('menuSearchInput');
+      const query = (inp.value || '').trim().toLowerCase();
+      document.getElementById('clearSearchBtn').classList.toggle('hidden', !query);
+
+      const filtered = MENU_ITEMS.filter(item => {
+        const matchCat = selectedCategory === 'Все' || item.category === selectedCategory;
+        const matchQuery = !query || item.name.toLowerCase().includes(query) || item.desc.toLowerCase().includes(query);
+        return matchCat && matchQuery;
+      });
+
+      const grid = document.getElementById('menuCardsGrid');
+      const emptyBox = document.getElementById('emptySearchBox');
+
+      if (!filtered.length) {
+        grid.innerHTML = '';
+        emptyBox.classList.remove('hidden');
+        return;
+      }
+
+      emptyBox.classList.add('hidden');
+      grid.innerHTML = filtered.map(item => {
+        const qty = cart[item.id] || 0;
+        return `
+          <article class="dish-card-anim group bg-white rounded-2xl border border-borderWarm overflow-hidden shadow-card hover:shadow-cardHover hover:-translate-y-1 transition-all duration-300 flex flex-col">
+            <!-- ВЕРХ КАРТОЧКИ: Фото 4:3 -->
+            <div class="relative aspect-[4/3] w-full bg-creamDark overflow-hidden">
+              <img
+                src="${item.image}"
+                alt="${item.name}"
+                loading="lazy"
+                onerror="handleImgFallback(this, '${item.category}')"
+                class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+              />
+              ${item.isHit ? `
+                <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-red-600 text-white text-[11px] font-bold shadow-md">
+                  Хит
+                </span>
+              ` : ''}
+              ${photoMode ? `
+                <label class="absolute inset-0 bg-charcoal/65 backdrop-blur-[2px] flex flex-col items-center justify-center text-white cursor-pointer hover:bg-charcoal/75 transition">
+                  <div class="w-11 h-11 rounded-full bg-gold text-charcoal flex items-center justify-center shadow-lg mb-2">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                      <polyline points="17 8 12 3 7 8" />
+                      <line x1="12" y1="3" x2="12" y2="15" />
+                    </svg>
+                  </div>
+                  <span class="text-xs font-bold bg-charcoal/90 px-3.5 py-1.5 rounded-full border border-gold/40">Загрузить фото</span>
+                  <input type="file" accept="image/*" onchange="handleCustomImage(event, '${item.id}')" class="hidden" />
+                </label>
+              ` : ''}
+            </div>
+
+            <!-- НИЗ КАРТОЧКИ: Название, состав, значок Халяль, цена и кнопка -->
+            <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-start justify-between gap-2">
+                  <h3 class="font-bold text-base text-ink leading-snug group-hover:text-terracotta transition-colors">
+                    ${item.name}
+                  </h3>
+                  <!-- Маленький бейдж 100% Халяль -->
+                  <span title="100% Халяль" class="shrink-0 mt-0.5 inline-flex items-center justify-center w-5 h-5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-600">
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="20 6 9 17 4 12" />
+                    </svg>
+                  </span>
+                </div>
+                <p class="text-xs text-muted mt-1.5 line-clamp-2 leading-relaxed">
+                  ${item.desc}
+                </p>
+              </div>
+
+              <div class="pt-4 mt-4 border-t border-borderWarm flex items-center justify-between gap-2">
+                <div class="font-extrabold text-lg text-ink">
+                  ${item.price} с.
+                </div>
+                <div id="action-${item.id}">
+                  ${renderCardAction(item.id, qty)}
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderCardAction(id, qty) {
+      if (qty <= 0) {
+        return `
+          <button
+            type="button"
+            onclick="changeCartQty('${id}', 1)"
+            class="inline-flex items-center gap-1.5 bg-gold hover:bg-gold-light text-charcoal font-bold text-xs px-4 py-2.5 rounded-full shadow-xs transition active:scale-95 cursor-pointer"
+          >
+            <span>Добавить</span>
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6">
+              <line x1="12" y1="5" x2="12" y2="19" />
+              <line x1="5" y1="12" x2="19" y2="12" />
+            </svg>
+          </button>
+        `;
+      }
+      return `
+        <div class="inline-flex items-center bg-charcoal text-white rounded-full p-1">
+          <button type="button" onclick="changeCartQty('${id}', -1)" class="w-7 h-7 rounded-full hover:bg-white/15 flex items-center justify-center font-bold text-sm cursor-pointer">−</button>
+          <span class="w-7 text-center text-xs font-extrabold text-gold">${qty}</span>
+          <button type="button" onclick="changeCartQty('${id}', 1)" class="w-7 h-7 rounded-full hover:bg-white/15 flex items-center justify-center font-bold text-sm cursor-pointer">+</button>
+        </div>
+      `;
+    }
+
+    function changeCartQty(id, delta) {
+      const prev = cart[id] || 0;
+      const next = prev + delta;
+      if (next <= 0) {
+        delete cart[id];
+      } else {
+        cart[id] = next;
+        if (prev === 0) {
+          const dish = MENU_ITEMS.find(d => d.id === id);
+          if (dish) showToast('Добавлено: ' + dish.name);
+        }
+      }
+
+      const slot = document.getElementById('action-' + id);
+      if (slot) slot.innerHTML = renderCardAction(id, cart[id] || 0);
+      syncCart();
+    }
+
+    function syncCart() {
+      const entries = Object.entries(cart);
+      let totalQty = 0;
+      let totalSum = 0;
+
+      entries.forEach(([id, qty]) => {
+        const item = MENU_ITEMS.find(d => d.id === id);
+        if (item) {
+          totalQty += qty;
+          totalSum += item.price * qty;
+        }
+      });
+
+      const badge = document.getElementById('headerCartBadge');
+      badge.classList.toggle('hidden', totalQty === 0);
+      badge.textContent = totalQty;
+
+      const subtitle = document.getElementById('cartSubtitle');
+      const itemsBox = document.getElementById('cartItemsContainer');
+      const form = document.getElementById('checkoutForm');
+      const footer = document.getElementById('cartDrawerFooter');
+      const shipBar = document.getElementById('freeShipBar');
+
+      if (entries.length === 0) {
+        subtitle.textContent = 'Корзина пуста';
+        form.classList.add('hidden');
+        footer.classList.add('hidden');
+        shipBar.classList.add('hidden');
+        itemsBox.innerHTML = `
+          <div class="text-center py-12 space-y-3">
+            <div class="w-14 h-14 rounded-2xl bg-cream mx-auto flex items-center justify-center text-muted">
+              <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+                <line x1="3" y1="6" x2="21" y2="6" />
+                <path d="M16 10a4 4 0 0 1-8 0" />
+              </svg>
+            </div>
+            <div class="font-bold text-base text-ink">В корзине пока нет блюд</div>
+            <p class="text-xs text-muted max-w-[240px] mx-auto">Выберите бургеры, шаурму, роллы или пиццу из меню, чтобы оформить заказ.</p>
+          </div>
+        `;
+        return;
+      }
+
+      subtitle.textContent = 'Позиций в заказе: ' + totalQty;
+      form.classList.remove('hidden');
+      footer.classList.remove('hidden');
+      shipBar.classList.remove('hidden');
+
+      const left = Math.max(0, FREE_DELIVERY_THRESHOLD - totalSum);
+      const pct = Math.min(100, Math.round((totalSum / FREE_DELIVERY_THRESHOLD) * 100));
+      document.getElementById('freeShipFill').style.width = pct + '%';
+      document.getElementById('freeShipText').innerHTML = left === 0
+        ? '<span class="text-emerald-700 font-bold">Бесплатная доставка по Кызыл-Кия активирована!</span>'
+        : 'Добавьте ещё на <strong>' + left + ' с.</strong> для бесплатной доставки';
+
+      itemsBox.innerHTML = entries.map(([id, qty]) => {
+        const item = MENU_ITEMS.find(d => d.id === id);
+        if (!item) return '';
+        return `
+          <div class="flex items-center gap-3 p-3 rounded-2xl bg-cream border border-borderWarm">
+            <img src="${item.image}" alt="${item.name}" class="w-14 h-14 rounded-xl object-cover shrink-0 bg-creamDark" />
+            <div class="flex-1 min-w-0">
+              <div class="font-bold text-xs sm:text-sm text-ink truncate">${item.name}</div>
+              <div class="text-xs font-extrabold text-terracotta mt-0.5">${item.price * qty} с.</div>
+            </div>
+            <div class="inline-flex items-center bg-white border border-borderWarm rounded-full p-0.5">
+              <button type="button" onclick="changeCartQty('${id}', -1)" class="w-7 h-7 rounded-full hover:bg-cream font-bold text-xs cursor-pointer">−</button>
+              <span class="w-6 text-center text-xs font-extrabold">${qty}</span>
+              <button type="button" onclick="changeCartQty('${id}', 1)" class="w-7 h-7 rounded-full hover:bg-cream font-bold text-xs cursor-pointer">+</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('cartTotalAmount').textContent = totalSum + ' с.';
+    }
+
+    function toggleCart(open) {
+      const backdrop = document.getElementById('cartBackdrop');
+      const drawer = document.getElementById('cartDrawer');
+      if (open) {
+        backdrop.classList.remove('hidden');
+        setTimeout(() => {
+          backdrop.classList.remove('opacity-0');
+          drawer.classList.remove('translate-x-full');
+        }, 10);
+      } else {
+        backdrop.classList.add('opacity-0');
+        drawer.classList.add('translate-x-full');
+        setTimeout(() => backdrop.classList.add('hidden'), 300);
+      }
+    }
+
+    function setDeliveryMode(mode) {
+      deliveryMode = mode;
+      const btnDel = document.getElementById('btnModeDelivery');
+      const btnPick = document.getElementById('btnModePickup');
+      const addrWrap = document.getElementById('addressFieldWrap');
+
+      if (mode === 'Доставка') {
+        btnDel.classList.add('bg-charcoal', 'text-white');
+        btnDel.classList.remove('text-muted');
+        btnPick.classList.remove('bg-charcoal', 'text-white');
+        btnPick.classList.add('text-muted');
+        addrWrap.classList.remove('hidden');
+      } else {
+        btnPick.classList.add('bg-charcoal', 'text-white');
+        btnPick.classList.remove('text-muted');
+        btnDel.classList.remove('bg-charcoal', 'text-white');
+        btnDel.classList.add('text-muted');
+        addrWrap.classList.add('hidden');
+      }
+    }
+
+    function sendOrderToWhatsApp(e) {
+      e.preventDefault();
+      const entries = Object.entries(cart);
+      if (!entries.length) return false;
+
+      const name = document.getElementById('customerName').value.trim();
+      const phone = document.getElementById('customerPhone').value.trim();
+      const branch = document.getElementById('branchSelect').value;
+      const address = document.getElementById('customerAddress').value.trim();
+      const payment = document.getElementById('paymentSelect').value;
+      const comment = document.getElementById('orderComment').value.trim();
+
+      if (deliveryMode === 'Доставка' && !address) {
+        showToast('Укажите адрес доставки');
+        document.getElementById('customerAddress').focus();
+        return false;
+      }
+
+      let sum = 0;
+      const lines = entries.map(([id, qty], idx) => {
+        const item = MENU_ITEMS.find(d => d.id === id);
+        const row = item.price * qty;
+        sum += row;
+        return `${idx + 1}. ${item.name} × ${qty} = ${row} с.`;
+      });
+
+      const msg = [
+        `*НОВЫЙ ЗАКАЗ — ХАЛАЛ ФУД (Кызыл-Кия)*`,
+        `Клиент: ${name}`,
+        `Телефон: ${phone}`,
+        `Филиал: ${branch}`,
+        `Способ: ${deliveryMode}${deliveryMode === 'Доставка' ? ' (' + address + ')' : ''}`,
+        `Оплата: ${payment}`,
+        ``,
+        ...lines,
+        ``,
+        `*Итого: ${sum} с.*${sum >= FREE_DELIVERY_THRESHOLD && deliveryMode === 'Доставка' ? ' (Бесплатная доставка)' : ''}`
+      ];
+      if (comment) msg.push(`Комментарий: ${comment}`);
+
+      const waUrl = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(msg.join('\n'))}`;
+      window.open(waUrl, '_blank', 'noopener');
+      return false;
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderCategoryCircles();
+      renderMenuGrid();
+      syncCart();
+    });
+  </script>
+</body>
+</html>
